@@ -944,7 +944,8 @@ var TECH_LINKS = [
       { name: 'Google Stitch', url: 'https://stitch.withgoogle.com/', desc: 'AI-powered UI generation tool by Google.' },
       { name: 'Napkin AI', url: 'https://www.napkin.ai/', desc: 'Tool for generating workflows, diagrams, and visual notes.' },
       { name: 'Supabase', url: 'https://supabase.com/', desc: 'Open-source Firebase alternative for database and authentication.' },
-      { name: 'Tasteskill', url: 'https://www.tasteskill.dev/', desc: 'Frontend looks web.' }
+      { name: 'Tasteskill', url: 'https://www.tasteskill.dev/', desc: 'Frontend looks web.' },
+      { name: 'PDF Editor', url: 'https://www.sejda.com/pdf-editor', desc: 'Online PDF editor to edit, merge, split, and convert PDF files.' }
     ]
   },
   {
