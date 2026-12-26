@@ -888,7 +888,11 @@ var TECH_LINKS = [
       { name: 'Self Configure Protocol', url: 'https://self-configure-protocall.vercel.app/', desc: 'Self-configuring protocol application.' },
       { name: 'GATE Preparation Site', url: 'https://gate-preparation-site.vercel.app/', desc: 'GATE exam preparation and study portal.' },
       { name: 'Core Interview Preparation', url: 'https://core-interview-preparation-git-main-tamil01-stars-projects.vercel.app/', desc: 'Comprehensive core engineering interview preparation portal.' },
-      { name: 'Skill Rise', url: 'https://skill-rise-delta.vercel.app/', desc: 'Skill development and learning project platform.' }
+      { name: 'Skill Rise', url: 'https://skill-rise-delta.vercel.app/', desc: 'Skill development and learning project platform.' },
+      { name: 'Sonabyte', url: 'https://sonabyte.beyondlimitsbexl.workers.dev/', desc: 'Sonabyte web project hosted on Cloudflare Workers.' },
+      { name: 'Epino AI', url: 'https://epino-ai.vercel.app/', desc: 'Epino AI web application.' },
+      { name: 'Epino Solution', url: 'https://epino-solution.me/', desc: 'Epino Solution official website.' },
+      { name: 'Fire Detection', url: 'https://fire-detection-two.vercel.app/', desc: 'Fire detection system web project.' }
     ]
   },
   {
