@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- =========================================================================
+       MR. CAFEWALA — PATH A: SEAMLESS 13-CLIP VIDEO/FRAME SCRUB ENGINE
+       Drop your 13 intra-frame MP4 clips (e01..e07 + t01..t06) into media/hero/
+       and launch via start.bat (or `npx serve .` / `python -m http.server`).
+       Until clips are added, high-resolution stills + callout choreography run
+       seamlessly as a live preview.
+       ========================================================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MR. CAFEWALA — All-Day Chai & World Kitchen</title>
+  <meta name="theme-color" content="#070504" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #070504;
+      --bg-elev: #0e0a07;
+      --surface: #140f0b;
+      --border: rgba(245, 238, 228, 0.10);
+      --border-strong: rgba(245, 238, 228, 0.22);
+      --text: #f6f1ea;
+      --text-dim: #aca296;
+      --text-faint: #6f665c;
+      --accent: #f0ad3f;
+      --accent-soft: rgba(240, 173, 63, 0.14);
+      --accent-glow: rgba(240, 173, 63, 0.26);
+      --brass: #d4a65a;
+      --open-green: #4ade80;
+      --closed-red: #f87171;
+      --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --nav-h: 72px;
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1380px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; overflow-x: clip; min-height: 100vh; }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    img, video, canvas { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; background: none; border: none; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: 100%; max-width: var(--max-w); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
+    .section-pad { padding-block: clamp(5rem, 11vw, 9.5rem); }
+
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--text-dim); display: inline-flex; align-items: center; gap: 0.65rem;
+    }
+    .eyebrow::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 12px var(--accent); transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    }
+
+    /* Preloader Veil */
+    .preloader {
+      position: fixed; inset: 0; z-index: 200; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem;
+      transition: opacity 0.65s var(--ease), visibility 0.65s;
+    }
+    .preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .preloader-mark { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: 0.12em; text-transform: uppercase; }
+    .preloader-bar { width: min(260px, 70vw); height: 2px; background: rgba(246,241,234,0.12); overflow: hidden; border-radius: 2px; }
+    .preloader-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s linear; }
+    .preloader-meta { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.18em; color: var(--text-dim); text-transform: uppercase; }
+
+    /* Navigation */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 60;
+      display: flex; align-items: center; justify-content: space-between;
+      padding-inline: clamp(1.1rem, 3.5vw, 3rem);
+      transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .site-nav.scrolled { background: rgba(7,5,4,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--border); }
+    .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 0.86rem; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+    .brand svg { width: 24px; height: 24px; color: var(--accent); transition: color 0.5s var(--ease); }
+    .nav-links { display: flex; align-items: center; gap: clamp(1.25rem, 2.4vw, 2.4rem); list-style: none; }
+    .nav-links a { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); position: relative; padding-block: 0.25rem; transition: color 0.25s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-right { display: flex; align-items: center; gap: 1.15rem; }
+    .status-pill { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-dim); white-space: nowrap; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--closed-red); box-shadow: 0 0 8px var(--closed-red); }
+    .status-dot.open { background: var(--open-green); box-shadow: 0 0 8px var(--open-green); }
+    .btn-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.62rem 1.25rem; border-radius: var(--radius-pill); background: var(--accent); color: #090603;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+      transition: transform 0.25s var(--ease), background 0.5s var(--ease), filter 0.25s;
+      box-shadow: 0 6px 24px -8px var(--accent-glow);
+    }
+    .btn-pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.68rem 1.35rem;
+      border-radius: var(--radius-pill); border: 1px solid var(--border-strong); color: var(--text);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .nav-toggle { display: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-strong); align-items: center; justify-content: center; flex-direction: column; gap: 5px; }
+    .nav-toggle span { display: block; width: 15px; height: 1.5px; background: var(--text); }
+    .mobile-drawer { position: fixed; inset: 0; z-index: 58; background: rgba(7,5,4,0.96); backdrop-filter: blur(18px); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.6rem; opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease); }
+    .mobile-drawer.open { opacity: 1; pointer-events: auto; }
+    .mobile-drawer a { font-family: var(--font-display); font-size: 2.5rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* =========================================================================
+       HERO — FULL-BLEED 13-CLIP VIDEO/CANVAS SCRUBBING STAGE
+       ========================================================================= */
+    .hero-track { position: relative; height: 1120vh; background: var(--bg); }
+    .hero-pin {
+      position: sticky; top: 0; height: 100vh; height: 100svh; width: 100%; overflow: hidden;
+      background: radial-gradient(ellipse 62% 65% at 50% 48%, var(--accent-glow) 0%, rgba(16,10,6,0.45) 45%, #000 84%);
+      transition: background 0.6s var(--ease);
+    }
+
+    /* Full-bleed film layer (MP4 scrub OR WebP canvas sequence) */
+    .film-stage { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; will-change: transform; }
+    .scrub-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; background: #000; }
+    .scrub-video.active { opacity: 1; z-index: 2; }
+    #frame-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3; pointer-events: none; display: none; }
+    #frame-canvas.active { display: block; }
+
+    /* Subtle dark vignette so HUD stays razor-sharp over full-bleed explosions */
+    .hero-vignette {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(7,5,4,0.82) 0%, rgba(7,5,4,0.22) 28%, rgba(7,5,4,0) 50%, rgba(7,5,4,0.22) 76%, rgba(7,5,4,0.82) 100%),
+        linear-gradient(180deg, rgba(7,5,4,0.72) 0%, transparent 18%, transparent 82%, rgba(7,5,4,0.85) 100%);
+    }
+
+    /* Center Dial Ring overlay */
+    .dial-overlay {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: min(64vh, 580px, 90vw); aspect-ratio: 1 / 1; z-index: 3; pointer-events: none;
+    }
+    .dial-svg { width: 100%; height: 100%; color: var(--accent); transition: color 0.55s var(--ease); }
+
+    /* Fallback Studio Image when 13 MP4s are not dropped yet */
+    .fallback-stage {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: min(56vh, 500px, 80vw); aspect-ratio: 1 / 1; z-index: 1; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fallback-img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+      filter: contrast(1.06) brightness(0.92) drop-shadow(0 30px 60px rgba(0,0,0,0.85));
+      -webkit-mask-image: radial-gradient(circle, #000 56%, rgba(0,0,0,0.8) 76%, transparent 99%);
+      mask-image: radial-gradient(circle, #000 56%, rgba(0,0,0,0.8) 76%, transparent 99%);
+      will-change: transform, opacity;
+    }
+
+    /* Animated SVG Leader-Line Callouts */
+    .callouts-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none;
+    }
+    .callout-group line, .callout-group polyline {
+      stroke: var(--accent); stroke-width: 1.25; fill: none;
+      transition: stroke-dashoffset 0.55s var(--ease), opacity 0.35s var(--ease);
+    }
+    .callout-group circle { fill: var(--accent); transition: opacity 0.35s var(--ease); }
+    .callout-group text {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; fill: var(--text);
+      text-transform: uppercase; transition: opacity 0.35s var(--ease);
+    }
+
+    /* Foreground HUD Grid */
+    .hero-hud {
+      position: relative; z-index: 5; width: 100%; height: 100%;
+      display: grid; grid-template-rows: 1fr auto; pointer-events: none;
+    }
+    .hero-inner {
+      width: 100%; max-width: var(--max-w); margin-inline: auto;
+      padding: calc(var(--nav-h) + 1rem) clamp(1.25rem, 3.5vw, 3.2rem) 1rem;
+      display: grid; grid-template-columns: minmax(250px, 340px) 1fr minmax(195px, 235px);
+      align-items: center; gap: clamp(1rem, 2.5vw, 2.5rem);
+    }
+    .hero-copy, .hero-rail, .mobile-dish-pills, .hero-footer { pointer-events: auto; }
+    .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
+    .dish-meta-row { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; }
+    .origin-badge {
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border-strong);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.62rem; color: var(--accent);
+      transition: color 0.45s var(--ease), border-color 0.45s var(--ease);
+    }
+    .dish-eyebrow { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); }
+    .dish-title-stack { display: flex; flex-direction: column; line-height: 0.9; margin-bottom: 1.2rem; }
+    .dish-title-top { font-family: var(--font-display); font-size: clamp(3rem, 5.2vw, 5.1rem); text-transform: uppercase; letter-spacing: 0.015em; }
+    .dish-title-accent { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: clamp(3.3rem, 5.6vw, 5.6rem); line-height: 0.82; color: var(--accent); margin-left: 0.45em; transition: color 0.55s var(--ease); }
+    .dish-desc { font-size: 0.9rem; line-height: 1.6; color: var(--text-dim); max-width: 31ch; margin-bottom: 1.45rem; }
+    .dish-price-row { display: flex; align-items: baseline; gap: 0.95rem; }
+    .dish-price { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.02em; }
+    .dish-price sup { font-size: 0.62em; color: var(--accent); margin-right: 0.08em; transition: color 0.45s; }
+    .dish-note { font-size: 0.78rem; color: var(--text-faint); padding-left: 0.85rem; border-left: 1px solid var(--border); }
+
+    /* Mode Badge (shows Live Film vs Preview Still) */
+    .engine-badge {
+      margin-top: 1.2rem; padding: 0.28rem 0.65rem; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); background: rgba(7,5,4,0.68);
+      font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-faint); display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .engine-badge .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    .engine-badge.live { border-color: rgba(74,222,128,0.4); color: var(--open-green); }
+    .engine-badge.live .dot { background: var(--open-green); box-shadow: 0 0 8px var(--open-green); }
+
+    /* Right Rail */
+    .hero-rail { display: flex; flex-direction: column; gap: 0.35rem; }
+    .rail-item { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 0.65rem; padding: 0.48rem 0.25rem; text-align: left; color: var(--text-faint); transition: color 0.3s, transform 0.3s; }
+    .rail-item:hover { color: var(--text-dim); transform: translateX(-2px); }
+    .rail-item.active { color: var(--text); }
+    .rail-num { font-family: var(--font-mono); font-size: 0.62rem; }
+    .rail-name { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; display: flex; align-items: center; gap: 0.55rem; }
+    .rail-name::after { content: ''; height: 1px; flex: 1; background: var(--accent); transform: scaleX(0); transform-origin: left; opacity: 0; transition: transform 0.4s var(--ease), opacity 0.3s; }
+    .rail-item.active .rail-name::after { transform: scaleX(1); opacity: 0.9; }
+    .rail-cc { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.56rem; transition: all 0.35s var(--ease); }
+    .rail-item.active .rail-cc { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 12px var(--accent-soft); }
+
+    .mobile-dish-pills { display: none; gap: 0.5rem; overflow-x: auto; padding: 0.25rem 0.25rem 0.5rem; scrollbar-width: none; }
+    .mobile-dish-pills::-webkit-scrollbar { display: none; }
+    .dish-pill-btn { flex: 0 0 auto; padding: 0.4rem 0.85rem; border-radius: var(--radius-pill); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); }
+    .dish-pill-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    /* Bottom Telemetry */
+    .hero-footer {
+      width: 100%; max-width: var(--max-w); margin-inline: auto;
+      padding: 0.9rem clamp(1.25rem, 3.5vw, 3.2rem) 1.35rem;
+      display: grid; grid-template-columns: 1fr minmax(120px, 340px) 1fr; align-items: center; gap: 1rem;
+    }
+    .hero-coords { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); }
+    .hero-coords .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .hero-progress-wrap { width: 100%; height: 2px; background: rgba(245,238,228,0.12); border-radius: 2px; overflow: hidden; }
+    .hero-progress-fill { height: 100%; width: 0%; background: var(--accent); transition: background 0.5s var(--ease); }
+    .hero-counter-row { display: flex; justify-content: flex-end; align-items: center; gap: 1.2rem; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.16em; color: var(--text-dim); }
+    .hero-counter strong { color: var(--text); font-weight: 500; }
+    .phase-chip { font-size: 0.58rem; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase; }
+
+    /* Secondary Sections */
+    .manifesto { border-top: 1px solid var(--border); background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(212,166,90,0.08), transparent 70%), var(--bg); }
+    .manifesto-inner { max-width: 1020px; margin-inline: auto; }
+    .manifesto-text { margin-top: 2rem; font-family: var(--font-serif); font-size: clamp(2.15rem, 4.6vw, 4.15rem); line-height: 1.16; font-weight: 500; }
+    .manifesto-text .word { display: inline-block; margin-right: 0.22em; opacity: 0.16; }
+    .manifesto-text .word.em { font-style: italic; color: var(--brass); }
+    .manifesto-stats { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .stat-num { font-family: var(--font-display); font-size: clamp(2.4rem, 4vw, 3.6rem); line-height: 1; color: var(--accent); margin-bottom: 0.45rem; }
+    .stat-label { font-size: 0.85rem; color: var(--text-dim); max-width: 24ch; }
+
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 3.5rem; flex-wrap: wrap; }
+    .section-title { margin-top: 0.9rem; font-family: var(--font-display); font-size: clamp(2.8rem, 5.4vw, 4.9rem); line-height: 0.92; text-transform: uppercase; }
+    .section-title em { font-family: var(--font-serif); font-style: italic; font-weight: 500; text-transform: none; color: var(--accent); }
+    .section-sub { color: var(--text-dim); max-width: 40ch; font-size: 0.95rem; }
+
+    .brew-section { border-top: 1px solid var(--border); background: radial-gradient(ellipse 50% 55% at 78% 52%, rgba(232,114,45,0.12), transparent 68%), var(--bg-elev); }
+    .brew-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+    .brew-controls { display: flex; flex-direction: column; gap: 2rem; }
+    .control-group-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.85rem; display: flex; justify-content: space-between; }
+    .chip-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+    .chip-btn { padding: 0.8rem 0.65rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: rgba(255,255,255,0.02); font-size: 0.78rem; font-weight: 600; color: var(--text-dim); transition: all 0.25s var(--ease); }
+    .chip-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+    .brew-summary-bar { margin-top: 0.5rem; padding: 1.4rem 1.6rem; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+    .brew-cup-title { font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; }
+    .brew-cup-notes { font-size: 0.82rem; color: var(--text-dim); margin-top: 0.25rem; }
+    .brew-cup-price { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+    .brew-visual-card { border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 42%, rgba(240,173,63,0.14), var(--surface) 68%); border: 1px solid var(--border); padding: clamp(2rem,4vw,3.2rem); display: flex; flex-direction: column; align-items: center; }
+    .cup-svg { width: min(300px, 82%); overflow: visible; }
+    .cup-liquid { transition: transform 0.65s var(--ease), fill 0.65s var(--ease); transform-origin: center bottom; }
+    .cup-steam { animation: steamRise 3.2s ease-in-out infinite; }
+    .cup-steam.s2 { animation-delay: 0.9s; } .cup-steam.s3 { animation-delay: 1.7s; }
+    @keyframes steamRise { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: 0.7; } 100% { transform: translateY(-22px); opacity: 0; } }
+    .brew-meter-row { margin-top: 1.8rem; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; padding-top: 1.35rem; border-top: 1px solid var(--border); text-align: center; }
+    .meter-label { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); }
+    .meter-val { font-size: 0.92rem; font-weight: 600; margin-top: 0.25rem; }
+
+    .menu-section { border-top: 1px solid var(--border); background: var(--bg); }
+    .passport-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 1.25rem; margin-bottom: 5rem; }
+    .passport-card { border-radius: var(--radius-md); background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border: 1px solid var(--border); padding: 1.35rem; display: flex; flex-direction: column; gap: 1rem; text-align: left; transition: transform 0.35s var(--ease), border-color 0.35s; }
+    .passport-card:hover { transform: translateY(-5px); border-color: var(--card-accent, var(--accent)); }
+    .passport-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.14em; color: var(--text-dim); }
+    .passport-stamp { padding: 0.22rem 0.5rem; border-radius: var(--radius-pill); border: 1px dashed var(--card-accent, var(--accent)); color: var(--card-accent, var(--accent)); font-size: 0.6rem; }
+    .passport-img-wrap { aspect-ratio: 1/1; border-radius: var(--radius-sm); overflow: hidden; background: #070504; }
+    .passport-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .passport-card:hover .passport-img-wrap img { transform: scale(1.06); }
+    .passport-name { font-family: var(--font-display); font-size: 1.45rem; text-transform: uppercase; line-height: 1.05; }
+    .passport-name em { font-family: var(--font-serif); font-style: italic; text-transform: none; color: var(--card-accent, var(--accent)); margin-left: 0.18em; }
+    .passport-foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.5rem; }
+    .passport-origin { font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-faint); }
+    .passport-price { font-weight: 700; }
+
+    .menu-tabs-wrap { display: flex; gap: 0.5rem; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; margin-bottom: 2.25rem; }
+    .menu-tab { position: relative; padding: 0.9rem 1.25rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); white-space: nowrap; }
+    .menu-tab::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform 0.3s var(--ease); }
+    .menu-tab.active { color: var(--accent); }
+    .menu-tab.active::after { transform: scaleX(1); }
+    .menu-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(2rem, 5vw, 4.5rem); }
+    .menu-item { padding-block: 1.35rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 1.5rem; }
+    .menu-item-name { font-weight: 600; display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .tag { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.16rem 0.44rem; border-radius: 4px; border: 1px solid var(--border-strong); color: var(--text-dim); }
+    .tag.sig { border-color: rgba(240,173,63,0.45); color: var(--accent); }
+    .menu-item-desc { font-size: 0.85rem; color: var(--text-dim); margin-top: 0.3rem; }
+    .menu-item-price { font-family: var(--font-mono); font-size: 0.92rem; white-space: nowrap; }
+
+    .clock-section { border-top: 1px solid var(--border); background: radial-gradient(ellipse 55% 60% at 24% 50%, rgba(212,166,90,0.09), transparent 70%), var(--bg-elev); }
+    .clock-grid { display: grid; grid-template-columns: minmax(280px, 440px) 1fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
+    .clock-dial-card { position: relative; aspect-ratio: 1/1; width: 100%; max-width: 440px; margin-inline: auto; display: flex; align-items: center; justify-content: center; }
+    .clock-svg { width: 100%; height: 100%; overflow: visible; }
+    .clock-center-readout {
+      position: absolute; text-align: center; pointer-events: none; width: 152px; height: 152px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(14,10,7,0.96) 62%, rgba(14,10,7,0.85) 100%);
+      border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+    }
+    .clock-live-time { font-family: var(--font-mono); font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 500; }
+    .clock-live-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-top: 0.35rem; }
+    .day-windows { display: flex; flex-direction: column; gap: 0.85rem; }
+    .day-window { padding: 1.25rem 1.45rem; border-radius: var(--radius-md); border: 1px solid var(--border); background: rgba(255,255,255,0.015); display: grid; grid-template-columns: 112px 1fr auto; gap: 1.15rem; align-items: center; text-align: left; transition: all 0.3s var(--ease); }
+    .day-window.active { border-color: var(--accent); background: var(--accent-soft); }
+    .day-time { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
+    .day-name { font-weight: 700; }
+    .day-desc { font-size: 0.84rem; color: var(--text-dim); margin-top: 0.18rem; }
+    .day-badge { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.24rem 0.55rem; border-radius: var(--radius-pill); background: var(--accent); color: #090603; font-weight: 600; opacity: 0; }
+    .day-window.active .day-badge { opacity: 1; }
+
+    .visit-section { border-top: 1px solid var(--border); background: var(--bg); }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2.5rem, 5vw, 4.5rem); }
+    .visit-details { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1.75rem; padding-block: 2rem; border-block: 1px solid var(--border); margin-block: 2rem; }
+    .detail-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.55rem; }
+    .map-card { position: relative; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface); min-height: 360px; overflow: hidden; display: flex; align-items: flex-end; padding: 1.6rem; }
+    .map-card svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .map-overlay-card { position: relative; z-index: 2; background: rgba(7,5,4,0.86); backdrop-filter: blur(12px); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 1.15rem 1.4rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; }
+    .pin-pulse { transform-origin: center; animation: pinPulse 2.4s ease-out infinite; }
+    @keyframes pinPulse { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(2.8); opacity: 0; } }
+
+    .site-footer { border-top: 1px solid var(--border); background: #050403; padding-top: 4rem; overflow: hidden; }
+    .footer-top { display: flex; justify-content: space-between; gap: 2.5rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .footer-cols { display: flex; gap: clamp(2rem, 5vw, 4.5rem); flex-wrap: wrap; }
+    .footer-col h4 { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.9rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .footer-col a { font-size: 0.88rem; color: var(--text-dim); }
+    .giant-wordmark {
+      font-family: var(--font-display); font-size: clamp(5.2rem, 23.5vw, 22rem); line-height: 0.78;
+      text-align: center; text-transform: uppercase; color: transparent;
+      background: linear-gradient(180deg, rgba(246,241,234,0.16) 0%, rgba(240,173,63,0.08) 70%, rgba(7,5,4,0) 100%);
+      -webkit-background-clip: text; background-clip: text; user-select: none; margin-bottom: -0.06em;
+    }
+    .footer-bar { border-top: 1px solid var(--border); padding-block: 1.25rem; display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-faint); flex-wrap: wrap; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(5,3,2,0.82); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; padding: 1.25rem; opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease); }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-dialog { width: 100%; max-width: 520px; background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: clamp(1.5rem,3.5vw,2.3rem); max-height: 92vh; overflow-y: auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+    .modal-close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); font-size: 1.25rem; color: var(--text-dim); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; } .field.full { grid-column: 1 / -1; }
+    .field label { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
+    .field input, .field select, .field textarea { padding: 0.72rem 0.9rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface); font-size: 0.9rem; }
+    .slot-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .slot-btn { padding: 0.48rem 0.85rem; border-radius: var(--radius-pill); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); }
+    .slot-btn.active { border-color: var(--accent); background: var(--accent); color: #090603; font-weight: 600; }
+    .confirm-box { text-align: center; padding: 1.25rem 0.5rem; }
+    .confirm-code { display: inline-block; margin-block: 1rem; padding: 0.55rem 1.2rem; border-radius: var(--radius-pill); border: 1px dashed var(--accent); font-family: var(--font-mono); font-size: 1rem; letter-spacing: 0.18em; color: var(--accent); }
+
+    @media (max-width: 1080px) {
+      .hero-inner { grid-template-columns: minmax(220px, 285px) 1fr 170px; }
+      .menu-list, .brew-grid, .clock-grid, .visit-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .nav-links, .status-pill { display: none; }
+      .nav-toggle { display: inline-flex; }
+      .hero-track { height: 760vh; }
+      .hero-inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: stretch;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: calc(var(--nav-h) + 0.5rem) 1.15rem 0.55rem;
+        gap: 0.7rem;
+      }
+      .hero-hud { width: 100%; max-width: 100%; min-width: 0; overflow: hidden; }
+      .callouts-svg, .hero-rail { display: none; }
+      .dial-overlay { width: min(30vh, 240px, 68vw); top: clamp(205px, 29svh, 250px); }
+      .fallback-stage { width: min(28vh, 224px, 64vw); top: clamp(205px, 29svh, 250px); }
+      .hero-copy { align-items: center; text-align: center; gap: 0.15rem; width: 100%; max-width: 100%; min-width: 0; }
+      .dish-meta-row { justify-content: center; margin-bottom: 0.45rem; }
+      .dish-title-stack { margin-bottom: 0.55rem; }
+      .dish-title-top { font-size: clamp(2.35rem, 11vw, 3.3rem); }
+      .dish-title-accent { margin-left: 0; font-size: clamp(2.55rem, 11.5vw, 3.6rem); }
+      .dish-desc { font-size: 0.82rem; line-height: 1.5; margin-bottom: 0.65rem; max-width: 34ch; }
+      .dish-price-row { justify-content: center; gap: 0.75rem; }
+      .dish-price { font-size: 1.45rem; }
+      .engine-badge { display: none; }
+      .mobile-dish-pills {
+        display: flex;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        gap: 0.45rem;
+        padding: 0.25rem 0.15rem 0.35rem;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .dish-pill-btn { scroll-snap-align: center; padding: 0.48rem 0.9rem; font-size: 0.64rem; }
+      .hero-footer {
+        grid-template-columns: 1fr auto;
+        gap: 0.5rem 0.75rem;
+        padding: 0.45rem 1.15rem calc(0.95rem + env(safe-area-inset-bottom, 0px));
+      }
+      .hero-coords { font-size: 0.6rem; letter-spacing: 0.1em; }
+      .hero-coords #dish-coords { display: none; }
+      .hero-counter-row { gap: 0.65rem; font-size: 0.62rem; }
+      .hero-progress-wrap { grid-column: 1 / -1; order: 3; }
+
+      .section-pad { padding-block: clamp(3.5rem, 10vw, 5.2rem); }
+      .section-head { margin-bottom: 2.1rem; gap: 0.9rem; }
+      .section-title { font-size: clamp(2.2rem, 10vw, 3.2rem); }
+      .section-sub { font-size: 0.88rem; }
+
+      /* Manifesto */
+      .manifesto-text { font-size: clamp(1.6rem, 6vw, 2.35rem); line-height: 1.24; margin-top: 1.25rem; }
+      .manifesto-stats { grid-template-columns: 1fr; gap: 0; margin-top: 2.4rem; padding-top: 0; border-top: none; }
+      .manifesto-stats > div { padding-block: 1.2rem; border-top: 1px solid var(--border); }
+      .stat-num { font-size: 2.2rem; }
+
+      /* Make It Kadak — Cup above controls on mobile */
+      .brew-grid { gap: 1.75rem; }
+      .brew-visual-card { order: -1; padding: 1.5rem 1.15rem; }
+      .cup-svg { width: min(220px, 72%); }
+      .brew-controls { gap: 1.4rem; }
+      .chip-row { grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
+      .chip-btn { min-height: 44px; padding: 0.7rem 0.6rem; }
+      .brew-summary-bar { flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1.15rem 1.2rem; }
+      .brew-summary-bar .btn-pill { width: 100%; min-height: 44px; }
+
+      /* Passport & Menu */
+      .passport-grid { grid-template-columns: 1fr; gap: 0.85rem; margin-bottom: 3.25rem; }
+      .passport-card {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        grid-template-rows: auto auto;
+        gap: 0.35rem 0.95rem;
+        padding: 0.8rem;
+        align-items: center;
+      }
+      .passport-img-wrap { grid-row: 1 / 3; grid-column: 1; width: 92px; height: 92px; }
+      .passport-top { grid-row: 1; grid-column: 2; font-size: 0.58rem; gap: 0.35rem; }
+      .passport-stamp { font-size: 0.54rem; padding: 0.16rem 0.42rem; }
+      .passport-card > div:last-child { grid-row: 2; grid-column: 2; }
+      .passport-name { font-size: 1.18rem; }
+      .passport-foot { margin-top: 0.25rem; }
+      .passport-origin { font-size: 0.56rem; }
+      .menu-tab { padding: 0.75rem 0.95rem; font-size: 0.66rem; }
+      .menu-item { padding-block: 1.05rem; gap: 0.85rem; }
+      .menu-item-desc { font-size: 0.8rem; }
+
+      /* All-Day Clock */
+      .clock-grid { gap: 2rem; }
+      .clock-dial-card { max-width: 268px; }
+      .clock-center-readout { width: 120px; height: 120px; }
+      .clock-live-time { font-size: 1.45rem; }
+      .day-window { grid-template-columns: 1fr auto; gap: 0.3rem 0.75rem; padding: 1rem 1.1rem; }
+      .day-time { grid-column: 1; font-size: 0.68rem; }
+      .day-window > div { grid-column: 1 / -1; }
+      .day-badge { grid-row: 1; grid-column: 2; display: inline-block; }
+
+      /* Visit & Map */
+      .visit-details { grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; padding-block: 1.4rem; margin-block: 1.4rem; }
+      .map-card { min-height: 290px; padding: 1rem; }
+      .map-overlay-card { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: 1rem 1.1rem; }
+      .map-overlay-card .btn-pill { width: 100%; }
+
+      /* Bottom-sheet Reservation Modal */
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal-dialog {
+        max-width: 100%;
+        border-radius: 22px 22px 0 0;
+        padding: 1.4rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+        max-height: 90svh;
+      }
+      .form-grid { grid-template-columns: 1fr; gap: 0.85rem; }
+      .field input, .field select, .field textarea { font-size: 16px; min-height: 44px; }
+
+      /* Footer */
+      .site-footer { padding-top: 2.75rem; }
+      .footer-top { gap: 1.75rem; margin-bottom: 1.75rem; }
+      .footer-cols { gap: 2rem 2.75rem; }
+      .giant-wordmark { font-size: clamp(3.8rem, 22.5vw, 6.8rem); }
+      .footer-bar { flex-direction: column; align-items: flex-start; gap: 0.35rem; font-size: 0.62rem; }
+    }
+    @media (max-width: 520px) {
+      .site-nav { padding-inline: 0.95rem; gap: 0.5rem; }
+      .brand { font-size: 0.74rem; letter-spacing: 0.1em; gap: 0.4rem; }
+      .brand svg { width: 20px; height: 20px; }
+      .nav-right { gap: 0.5rem; }
+      .nav-right .btn-pill { padding: 0.48rem 0.82rem; font-size: 0.62rem; letter-spacing: 0.1em; min-height: 36px; }
+      .nav-toggle { width: 36px; height: 36px; }
+      .visit-details { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .manifesto-text .word { opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Preloader Veil -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-mark">MR. CAFEWALA</div>
+    <div class="preloader-bar"><div class="preloader-fill" id="preloader-fill"></div></div>
+    <div class="preloader-meta" id="preloader-meta">Initializing scroll film…</div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-nav" id="site-nav">
+    <a href="#top" class="brand" aria-label="MR. CAFEWALA Home">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14v5a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6v-5z" fill="currentColor" fill-opacity="0.2"/><path d="M19 13h2a3 3 0 0 1 0 6h-2"/><path d="M3 25h18"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/></svg>
+      <span>MR. CAFEWALA</span>
+    </a>
+    <nav aria-label="Primary"><ul class="nav-links"><li><a href="#menu">Menu</a></li><li><a href="#the-cup">The Cup</a></li><li><a href="#the-day">The Day</a></li><li><a href="#visit">Visit</a></li></ul></nav>
+    <div class="nav-right">
+      <div class="status-pill"><span class="status-dot" id="header-status-dot"></span><span id="header-status-text">Checking hours…</span></div>
+      <button type="button" class="btn-pill js-open-booking">Book a Table</button>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#menu" class="js-drawer-link">Menu</a>
+    <a href="#the-cup" class="js-drawer-link">The Cup</a>
+    <a href="#the-day" class="js-drawer-link">The Day</a>
+    <a href="#visit" class="js-drawer-link">Visit</a>
+    <button type="button" class="btn-pill js-open-booking js-drawer-link">Book a Table</button>
+  </div>
+
+  <main id="top">
+    <!-- 13-CLIP SEAMLESS SCROLL-DRIVEN HERO -->
+    <section class="hero-track" id="hero-track" aria-label="Signature dishes continuous scroll shot">
+      <div class="hero-pin" id="hero-pin">
+        <div class="film-stage" id="film-stage">
+          <div id="video-pool"></div>
+          <canvas id="frame-canvas" aria-hidden="true"></canvas>
+          <div class="fallback-stage" id="fallback-stage">
+            <img id="fallback-img" class="fallback-img" alt="" />
+            <img id="fallback-img-b" class="fallback-img" alt="" style="position:absolute; inset:0; opacity:0;" />
+          </div>
+        </div>
+
+        <div class="hero-vignette"></div>
+
+        <div class="dial-overlay">
+          <svg class="dial-svg" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="186" fill="none" stroke="rgba(246,241,234,0.10)" stroke-width="0.8"/>
+            <circle id="dial-progress-arc" cx="200" cy="200" r="186" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1168.67" stroke-dashoffset="1100" transform="rotate(-90 200 200)" stroke-linecap="round"/>
+            <g id="dial-ticks"></g>
+          </svg>
+        </div>
+
+        <!-- Animated SVG Leader-Line Ingredient Callouts -->
+        <svg class="callouts-svg" id="callouts-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+
+        <!-- Foreground HUD -->
+        <div class="hero-hud">
+          <div class="hero-inner">
+            <div class="hero-copy" id="hero-copy">
+              <div class="dish-meta-row">
+                <span class="origin-badge" id="dish-cc">IN</span>
+                <span class="dish-eyebrow" id="dish-eyebrow">01 · THE FIRST POUR</span>
+              </div>
+              <h1 class="dish-title-stack">
+                <span class="dish-title-top" id="dish-title-top">MASALA</span>
+                <span class="dish-title-accent" id="dish-title-accent">chai</span>
+              </h1>
+              <p class="dish-desc" id="dish-desc"></p>
+              <div class="dish-price-row">
+                <div class="dish-price tabular" id="dish-price"><sup>$</sup>5.50</div>
+                <div class="dish-note" id="dish-note">Pot for two $12</div>
+              </div>
+              <div class="engine-badge" id="engine-badge"><span class="dot"></span><span id="engine-badge-text">Preview Still · Drop clips in media/hero/</span></div>
+            </div>
+
+            <div></div>
+
+            <aside class="hero-rail" id="hero-rail" aria-label="Jump to dish"></aside>
+            <div class="mobile-dish-pills" id="mobile-dish-pills" aria-label="Select dish"></div>
+          </div>
+
+          <div class="hero-footer">
+            <div class="hero-coords tabular"><span class="dot"></span><span id="dish-city">MUMBAI</span><span id="dish-coords" style="color:var(--text-faint);">19.07°N · 72.88°E</span></div>
+            <div class="hero-progress-wrap"><div class="hero-progress-fill" id="hero-progress-fill"></div></div>
+            <div class="hero-counter-row">
+              <span class="phase-chip" id="phase-chip">ASSEMBLED</span>
+              <span class="hero-counter tabular"><strong id="counter-current">01</strong> / 07</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto section-pad" id="manifesto">
+      <div class="container manifesto-inner">
+        <span class="eyebrow">House Rule · Est. 2026</span>
+        <p class="manifesto-text" id="manifesto-text">Every morning starts with crushed green cardamom, bruised ginger, and Assam CTC boiled hard enough to wake the lane. By noon, the room opens to the world — smashed beef on brioche, crystal prawns in bamboo, blistered samosas, maple stacks, blazing wok noodles, and copper pots of makhani. Seven cities. One loud, generous table.</p>
+        <div class="manifesto-stats">
+          <div><div class="stat-num tabular">13</div><div class="stat-label">Continuous scroll-scrubbed explosion &amp; transition film segments.</div></div>
+          <div><div class="stat-num tabular">07</div><div class="stat-label">Signature plates spanning Mumbai, New York, Canton, Amritsar, Kolkata &amp; Delhi.</div></div>
+          <div><div class="stat-num tabular">16 hrs</div><div class="stat-label">From the first 7 am brass kettle pour to the final 11 pm copper handi.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAKE IT KADAK -->
+    <section class="brew-section section-pad" id="the-cup">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">The Cup · Interactive Brew Bar</span><h2 class="section-title">Make it <em>kadak</em></h2></div>
+          <p class="section-sub">Dial in how your morning cup is boiled — watch the tea deepen, the spice balance shift, and the steam rise.</p>
+        </div>
+        <div class="brew-grid">
+          <div class="brew-controls">
+            <div><div class="control-group-label"><span>01 · Steep Strength</span><span id="lbl-strength" style="color:var(--accent);">Kadak</span></div><div class="chip-row" data-group="strength"><button type="button" class="chip-btn" data-val="light">Light</button><button type="button" class="chip-btn" data-val="balanced">Balanced</button><button type="button" class="chip-btn active" data-val="kadak">Kadak</button><button type="button" class="chip-btn" data-val="extra">Double Boil</button></div></div>
+            <div><div class="control-group-label"><span>02 · Spice Profile</span><span id="lbl-spice" style="color:var(--accent);">Masala Bomb</span></div><div class="chip-row" data-group="spice"><button type="button" class="chip-btn" data-val="cardamom">Elaichi</button><button type="button" class="chip-btn" data-val="ginger">Adrak</button><button type="button" class="chip-btn active" data-val="masala">Masala</button><button type="button" class="chip-btn" data-val="saffron">Kesar</button></div></div>
+            <div><div class="control-group-label"><span>03 · Milk &amp; Sweetness</span><span id="lbl-milk" style="color:var(--accent);">Whole · Medium</span></div><div class="chip-row" data-group="milk"><button type="button" class="chip-btn active" data-val="whole">Whole</button><button type="button" class="chip-btn" data-val="oat">Barista Oat</button><button type="button" class="chip-btn" data-val="cutting">Cutting Sweet</button><button type="button" class="chip-btn" data-val="unsweet">Unsweetened</button></div></div>
+            <div class="brew-summary-bar">
+              <div><div class="brew-cup-title" id="brew-summary-title">Kadak Masala Chai</div><div class="brew-cup-notes" id="brew-summary-notes">Cardamom, star anise, ginger &amp; clove simmered in brass.</div></div>
+              <div style="display:flex; align-items:center; gap:1.1rem;"><div class="brew-cup-price tabular" id="brew-summary-price">$5.50</div><button type="button" class="btn-pill js-open-booking">Reserve a Pour</button></div>
+            </div>
+          </div>
+          <div class="brew-visual-card">
+            <svg class="cup-svg" viewBox="0 0 280 260"><defs><clipPath id="cup-inner-clip"><path d="M58 96 Q58 192 140 198 Q222 192 222 96 Z"/></clipPath><linearGradient id="brass-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f6d591"/><stop offset="50%" stop-color="#c99748"/><stop offset="100%" stop-color="#7c5722"/></linearGradient></defs><g id="cup-steam-group" stroke="rgba(246,241,234,0.45)" stroke-width="2.2" fill="none" stroke-linecap="round"><path class="cup-steam s1" d="M106 76 C96 56,118 44,108 22"/><path class="cup-steam s2" d="M140 72 C130 48,152 38,142 14"/><path class="cup-steam s3" d="M174 78 C164 58,186 46,176 24"/></g><ellipse cx="140" cy="214" rx="108" ry="19" fill="#1b140f" stroke="url(#brass-grad)" stroke-width="2"/><path d="M219 112 C256 108,258 164,214 166" fill="none" stroke="url(#brass-grad)" stroke-width="8" stroke-linecap="round"/><path d="M58 96 Q58 192 140 198 Q222 192 222 96 Z" fill="#110c09"/><g clip-path="url(#cup-inner-clip)"><rect id="cup-liquid-rect" class="cup-liquid" x="52" y="96" width="176" height="106" fill="#b45e1f"/><ellipse id="cup-liquid-foam" cx="140" cy="112" rx="84" ry="11" fill="rgba(255,236,204,0.28)" style="transition:cy 0.65s var(--ease);"/></g><path d="M58 96 Q58 192 140 198 Q222 192 222 96" fill="none" stroke="url(#brass-grad)" stroke-width="3.5"/><ellipse cx="140" cy="96" rx="82" ry="14" fill="none" stroke="url(#brass-grad)" stroke-width="2.6"/></svg>
+            <div class="brew-meter-row">
+              <div><div class="meter-label">Brew Time</div><div class="meter-val tabular" id="meter-time">6 min</div></div>
+              <div><div class="meter-label">Intensity</div><div class="meter-val tabular" id="meter-intensity">4 / 5</div></div>
+              <div><div class="meter-label">Spice Heat</div><div class="meter-val" id="meter-heat">Warm &amp; Bold</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSPORT & MENU -->
+    <section class="menu-section section-pad" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">The Passport · 07 Stamps</span><h2 class="section-title">World <em>plates</em></h2></div>
+          <p class="section-sub">Click any stamp to scrub straight to that dish inside the hero film, or explore the full menu below.</p>
+        </div>
+        <div class="passport-grid" id="passport-grid"></div>
+        <span class="eyebrow" style="margin-bottom:1.15rem;">Full All-Day Menu</span>
+        <div class="menu-tabs-wrap" role="tablist" id="menu-tabs"></div>
+        <div class="menu-list" id="menu-list" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- LIVE DAY CLOCK -->
+    <section class="clock-section section-pad" id="the-day">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">The Day · Live Kitchen Rhythm</span><h2 class="section-title">Hour by <em>hour</em></h2></div>
+          <p class="section-sub">Our kitchen shifts mood across 16 hours. Tap any window to preview the room.</p>
+        </div>
+        <div class="clock-grid">
+          <div class="clock-dial-card">
+            <svg class="clock-svg" viewBox="0 0 360 360"><circle cx="180" cy="180" r="160" fill="none" stroke="rgba(246,241,234,0.10)" stroke-width="1"/><g id="clock-ticks"></g><g id="clock-hand-group" style="transform-origin:180px 180px; transition:transform 0.8s var(--ease);"><line x1="180" y1="180" x2="180" y2="34" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/><circle cx="180" cy="34" r="6" fill="var(--accent)"/></g></svg>
+            <div class="clock-center-readout"><div class="clock-live-time tabular" id="clock-live-time">12:00</div><div class="clock-live-label" id="clock-live-label">NOW · OPEN</div></div>
+          </div>
+          <div class="day-windows" id="day-windows"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="visit-section section-pad" id="visit">
+      <div class="container">
+        <div class="visit-grid">
+          <div>
+            <span class="eyebrow">Visit · The Room</span>
+            <h2 class="section-title">Pull up a <em>chair</em></h2>
+            <div class="visit-details">
+              <div><div class="detail-label">Address</div><div>48 Kala Ghoda Lane<br/>Fort, Mumbai 400001</div></div>
+              <div><div class="detail-label">Hours</div><div>Daily · 7:00 am – 11:00 pm</div></div>
+              <div><div class="detail-label">Direct Line</div><div>+91 22 4018 7200</div></div>
+              <div><div class="detail-label">Private Table</div><div>Up to 14 guests</div></div>
+            </div>
+            <button type="button" class="btn-pill js-open-booking">Book a Table</button>
+          </div>
+          <div class="map-card">
+            <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice"><rect width="600" height="460" fill="#110c09"/><g stroke="rgba(246,241,234,0.06)" stroke-width="1.4" fill="none"><path d="M-20 90 L620 130M-20 185 L620 165M-20 280 L620 315M90 -20 L115 480M225 -20 L205 480M365 -20 L385 480M500 -20 L485 480"/></g><g stroke="rgba(240,173,63,0.18)" stroke-width="3" fill="none"><path d="M40 460 Q210 250 560 40"/></g><circle cx="305" cy="215" r="14" fill="none" stroke="var(--accent)" stroke-width="1.5" class="pin-pulse"/><circle cx="305" cy="215" r="8" fill="var(--accent)"/></svg>
+            <div class="map-overlay-card"><div><strong>MR. CAFEWALA · Flagship</strong><div style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-dim);">19.07°N · 72.88°E</div></div><button type="button" class="btn-pill js-open-booking">Reserve</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div><div class="brand" style="margin-bottom:0.8rem;">MR. CAFEWALA</div><p style="color:var(--text-dim); font-size:0.88rem; max-width:32ch;">Masala chai first. Then the world — poured hot from 7 am to 11 pm daily.</p></div>
+        <div class="footer-cols">
+          <div class="footer-col"><h4>Explore</h4><ul><li><a href="#top">Showcase</a></li><li><a href="#the-cup">Make It Kadak</a></li><li><a href="#menu">Passport &amp; Menu</a></li><li><a href="#the-day">The Day Clock</a></li></ul></div>
+          <div class="footer-col"><h4>Pipeline</h4><ul><li><a href="PROMPTS.md">Keyframe Prompts</a></li><li><a href="media/hero/config.json">Pacing Config</a></li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="giant-wordmark">CAFEWALA</div>
+    <div class="container"><div class="footer-bar"><span>© 2026 MR. CAFEWALA</span><span>Path A · 13-Clip Scrubbing Architecture</span></div></div>
+  </footer>
+
+  <!-- Reservation Modal -->
+  <div class="modal-backdrop" id="booking-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div><span class="eyebrow">Table Reservation</span><h3 style="font-family:var(--font-display); font-size:2.1rem; text-transform:uppercase; margin-top:0.35rem;">Book a <em style="font-family:var(--font-serif); font-style:italic; text-transform:none; color:var(--accent);">table</em></h3></div>
+        <button type="button" class="modal-close" id="booking-close" aria-label="Close">×</button>
+      </div>
+      <form id="booking-form">
+        <div class="form-grid">
+          <div class="field full"><label for="bk-name">Full Name</label><input id="bk-name" required placeholder="Aarav Mehta" /></div>
+          <div class="field"><label for="bk-email">Email</label><input id="bk-email" type="email" required placeholder="aarav@example.com" /></div>
+          <div class="field"><label for="bk-guests">Guests</label><select id="bk-guests"><option value="2">2 Guests</option><option value="4">4 Guests</option><option value="6">6 Guests</option></select></div>
+          <div class="field"><label for="bk-date">Date</label><input id="bk-date" type="date" required /></div>
+          <div class="field"><label for="bk-seating">Seating</label><select id="bk-seating"><option>Chai Bar Counter</option><option selected>Main Dining Room</option><option>Courtyard</option></select></div>
+          <div class="field full"><label>Time Slot</label><div class="slot-row"><button type="button" class="slot-btn" data-slot="08:30 AM">08:30 AM</button><button type="button" class="slot-btn" data-slot="12:30 PM">12:30 PM</button><button type="button" class="slot-btn active" data-slot="07:30 PM">07:30 PM</button><button type="button" class="slot-btn" data-slot="09:00 PM">09:00 PM</button></div></div>
+          <div class="field full"><button type="submit" class="btn-pill" style="width:100%; padding:0.9rem;">Confirm Reservation</button></div>
+        </div>
+      </form>
+      <div class="confirm-box" id="booking-confirm" hidden>
+        <span class="eyebrow" style="justify-content:center;">Confirmed</span>
+        <div class="confirm-code" id="confirm-code">CW-4829</div>
+        <p id="confirm-summary" style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.5rem;"></p>
+        <button type="button" class="btn-ghost" id="booking-done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       SITE CONFIGURATION + 13-CLIP SCRUBBING ENGINE (PATH A)
+       Automatically loads media/hero/config.json if served over HTTP.
+       Supports:
+         - mode: "video"  -> 13 Blob-cached intra-frame MP4s (e01..e07, t01..t06)
+         - mode: "frames" -> WebP image sequences rendered onto #frame-canvas
+         - Fallback       -> High-res editorial stills + animated leader lines
+       ========================================================================= */
+    const DEFAULT_DISHES = [
+      {
+        num: '01', cc: 'IN', eyebrow: '01 · THE FIRST POUR', titleTop: 'MASALA', titleAccent: 'chai',
+        city: 'MUMBAI', coords: '19.07°N · 72.88°E', price: '5.50', note: 'Pot for two $12',
+        accent: '#f0ad3f', glow: 'rgba(240,173,63,0.28)',
+        poster: 'media/keyframes/A01.jpg',
+        posterExploded: 'media/keyframes/B01.jpg',
+        desc: 'Assam leaf boiled hard with milk, crushed cardamom, ginger and clove. Poured into bone china.',
+        callouts: [
+          { text: 'GREEN CARDAMOM', ax: 635, ay: 320, lx: 430, ly: 225, align: 'end' },
+          { text: 'STAR ANISE',     ax: 825, ay: 345, lx: 1020, ly: 250, align: 'start' },
+          { text: 'FRESH GINGER',   ax: 615, ay: 565, lx: 435, ly: 720, align: 'end' },
+          { text: 'ASSAM CTC',      ax: 810, ay: 590, lx: 1020, ly: 650, align: 'start' }
+        ]
+      },
+      {
+        num: '02', cc: 'US', eyebrow: '02 · ACROSS THE ATLANTIC', titleTop: 'DOUBLE', titleAccent: 'smash',
+        city: 'NEW YORK', coords: '40.71°N · 74.00°W', price: '18.90', note: 'With crisp fries',
+        accent: '#eab308', glow: 'rgba(234,179,8,0.24)',
+        poster: 'media/keyframes/A02.jpg',
+        posterExploded: 'media/keyframes/B02.jpg',
+        desc: 'Two beef patties smashed thin on a screaming-hot plate, cheddar melted into the crust, pickles and house sauce.',
+        callouts: [
+          { text: 'SESAME BRIOCHE', ax: 690, ay: 250, lx: 445, ly: 195, align: 'end' },
+          { text: 'DILL PICKLES',   ax: 775, ay: 340, lx: 1010, ly: 270, align: 'start' },
+          { text: 'AGED CHEDDAR',   ax: 640, ay: 515, lx: 430, ly: 555, align: 'end' },
+          { text: 'LACY CRUST',     ax: 795, ay: 610, lx: 1010, ly: 660, align: 'start' }
+        ]
+      },
+      {
+        num: '03', cc: 'CN', eyebrow: '03 · STEAMED AT DAWN', titleTop: 'PRAWN', titleAccent: 'har gow',
+        city: 'CANTON', coords: '23.13°N · 113.26°E', price: '14.50', note: 'Basket of four',
+        accent: '#f2957a', glow: 'rgba(242,149,122,0.22)',
+        poster: 'media/keyframes/A03.jpg',
+        posterExploded: 'media/keyframes/B03.jpg',
+        desc: 'Paper-thin crystal wrappers pleated by hand around sweet tiger prawn, ginger shoot and sesame oil.',
+        callouts: [
+          { text: 'CRYSTAL PLEAT', ax: 640, ay: 340, lx: 430, ly: 250, align: 'end' },
+          { text: 'CHILI OIL',     ax: 820, ay: 380, lx: 1020, ly: 310, align: 'start' },
+          { text: 'TIGER PRAWN',   ax: 645, ay: 560, lx: 435, ly: 625, align: 'end' },
+          { text: 'BAMBOO STEAM',  ax: 800, ay: 620, lx: 1015, ly: 675, align: 'start' }
+        ]
+      },
+      {
+        num: '04', cc: 'IN', eyebrow: '04 · FOUR O’CLOCK CRISP', titleTop: 'PUNJABI', titleAccent: 'samosa',
+        city: 'AMRITSAR', coords: '31.63°N · 74.87°E', price: '9.00', note: 'Twin chutneys',
+        accent: '#e8a238', glow: 'rgba(232,162,56,0.26)',
+        poster: 'media/keyframes/A04.jpg',
+        posterExploded: 'media/keyframes/B04.jpg',
+        desc: 'Blistered ajwain pastry folded over cumin-spiced potato and green peas with mint and tamarind chutneys.',
+        callouts: [
+          { text: 'FLAKY AJWAIN',   ax: 660, ay: 310, lx: 430, ly: 230, align: 'end' },
+          { text: 'MINT CHUTNEY',   ax: 830, ay: 360, lx: 1020, ly: 290, align: 'start' },
+          { text: 'SPICED POTATO',  ax: 635, ay: 545, lx: 420, ly: 615, align: 'end' },
+          { text: 'TAMARIND GLAZE', ax: 790, ay: 605, lx: 1015, ly: 665, align: 'start' }
+        ]
+      },
+      {
+        num: '05', cc: 'US', eyebrow: '05 · SUNDAY MORNING STACK', titleTop: 'BUTTERMILK', titleAccent: 'stack',
+        city: 'VERMONT', coords: '44.56°N · 72.58°W', price: '15.20', note: 'Grade-A maple',
+        accent: '#f59e0b', glow: 'rgba(245,158,11,0.25)',
+        poster: 'media/keyframes/A05.jpg',
+        posterExploded: 'media/keyframes/B05.jpg',
+        desc: 'Three cloud-soft buttermilk pancakes finished with whipped butter, amber maple pour and crushed berries.',
+        callouts: [
+          { text: 'CULTURED BUTTER', ax: 685, ay: 280, lx: 430, ly: 215, align: 'end' },
+          { text: 'MAPLE RIBBON',    ax: 810, ay: 370, lx: 1020, ly: 310, align: 'start' },
+          { text: 'WILD BERRIES',    ax: 640, ay: 545, lx: 430, ly: 610, align: 'end' },
+          { text: 'TOASTED PECANS',  ax: 790, ay: 615, lx: 1015, ly: 675, align: 'start' }
+        ]
+      },
+      {
+        num: '06', cc: 'CN', eyebrow: '06 · HIGH FLAME WOK', titleTop: 'HAKKA', titleAccent: 'noodles',
+        city: 'KOLKATA', coords: '22.57°N · 88.36°E', price: '16.50', note: 'Add charred chicken +$4',
+        accent: '#ea6c36', glow: 'rgba(234,108,54,0.25)',
+        poster: 'media/keyframes/A06.jpg',
+        posterExploded: 'media/keyframes/B06.jpg',
+        desc: 'Smoky cast-iron wok noodles tossed with blistered peppers, burnt garlic, crisp scallions and soy gloss.',
+        callouts: [
+          { text: 'CHILI THREADS', ax: 650, ay: 300, lx: 430, ly: 220, align: 'end' },
+          { text: 'WOK HEI SMOKE', ax: 820, ay: 350, lx: 1020, ly: 280, align: 'start' },
+          { text: 'BURNT GARLIC',  ax: 630, ay: 540, lx: 425, ly: 610, align: 'end' },
+          { text: 'SOY-SESAME',    ax: 800, ay: 605, lx: 1015, ly: 665, align: 'start' }
+        ]
+      },
+      {
+        num: '07', cc: 'IN', eyebrow: '07 · HOME, IN A COPPER POT', titleTop: 'BUTTER', titleAccent: 'chicken',
+        city: 'DELHI', coords: '28.65°N · 77.23°E', price: '24.90', note: 'With garlic naan',
+        accent: '#f07c2e', glow: 'rgba(240,124,46,0.28)',
+        poster: 'https://images.unsplash.com/photo-1762922425226-8cfe6987e7b0?auto=format&fit=crop&w=960&q=85',
+        desc: 'Tandoor-charred chicken simmered in velvety tomato makhani with cultured butter, kasuri methi and garlic naan.',
+        callouts: [
+          { text: 'CREAM SWIRL',  ax: 655, ay: 335, lx: 430, ly: 245, align: 'end' },
+          { text: 'GARLIC NAAN',  ax: 840, ay: 310, lx: 1025, ly: 230, align: 'start' },
+          { text: 'KASURI METHI', ax: 630, ay: 560, lx: 425, ly: 625, align: 'end' },
+          { text: 'COPPER HANDI', ax: 795, ay: 625, lx: 1020, ly: 685, align: 'start' }
+        ]
+      }
+    ];
+
+    const BREWS = {
+      strength: { light: { label: 'Light', fill: 0.62, time: '3 min', int: '2 / 5', add: 0, color: '#d4a373', prefix: 'Gentle' }, balanced: { label: 'Balanced', fill: 0.74, time: '4 min', int: '3 / 5', add: 0, color: '#c98542', prefix: 'Classic' }, kadak: { label: 'Kadak', fill: 0.86, time: '6 min', int: '4 / 5', add: 0, color: '#b45e1f', prefix: 'Kadak' }, extra: { label: 'Double Boil', fill: 0.96, time: '8 min', int: '5 / 5', add: 0.75, color: '#8f3f12', prefix: 'Double-Boil' } },
+      spice: { cardamom: { label: 'Elaichi', heat: 'Floral', add: 0, note: 'Freshly cracked green cardamom pods steeped gently.' }, ginger: { label: 'Adrak', heat: 'Zesty', add: 0, note: 'Bruised organic ginger root with peppery brightness.' }, masala: { label: 'Masala Bomb', heat: 'Warm & Bold', add: 0.5, note: 'Cardamom, star anise, ginger & clove simmered in brass.' }, saffron: { label: 'Kesar', heat: 'Royal', add: 1.5, note: 'Kashmiri saffron strands, nutmeg & golden cardamom.' } },
+      milk: { whole: { label: 'Whole · Medium', add: 0 }, oat: { label: 'Barista Oat', add: 0.75 }, cutting: { label: 'Cutting Sweet', add: 0 }, unsweet: { label: 'Unsweetened', add: 0 } }
+    };
+
+    const MENU = {
+      'All-Day Plates': [
+        { name: 'Double Smash Burger', desc: 'Two lacy seared patties, cheddar, pickles, brioche.', price: '$18.90', tag: 'Signature' },
+        { name: 'Butter Chicken Handi', desc: 'Charred tikka in tomato-cream makhani with garlic naan.', price: '$24.90', tag: 'Signature' },
+        { name: 'Kolkata Hakka Noodles', desc: 'High-flame wok noodles, burnt garlic, peppers, soy gloss.', price: '$16.50', tag: 'Wok' },
+        { name: 'Buttermilk Pancake Stack', desc: 'Three fluffy pancakes, butter, Grade-A maple, berries.', price: '$15.20', tag: 'All Day' }
+      ],
+      'Chai & Coffee': [
+        { name: 'Signature Masala Chai', desc: 'Assam CTC, cardamom, ginger, clove & whole milk.', price: '$5.50', tag: 'Signature' },
+        { name: 'Cutting Chai Flight', desc: 'Two fluted glasses — adrak & saffron-elaichi.', price: '$8.50', tag: 'Share' },
+        { name: 'Single-Origin Filter Kaapi', desc: 'Chikmagalur dark roast pulled high with froth.', price: '$5.25', tag: 'South' },
+        { name: 'Cardamom Cold Brew', desc: '18-hour steep with cracked cardamom & jaggery cream.', price: '$6.25', tag: 'Iced' }
+      ],
+      'Small Bites': [
+        { name: 'Prawn Har Gow', desc: 'Four pleated crystal shrimp dumplings with chili oil.', price: '$14.50', tag: 'Signature' },
+        { name: 'Punjabi Samosa Trio', desc: 'Blistered ajwain pastry, spiced potato & twin chutneys.', price: '$9.00', tag: 'Veg' }
+      ]
+    };
+
+    const DAY_WINDOWS = [
+      { start: 7, end: 11, label: '07:00 – 11:00', name: 'The First Pour', desc: 'Bone-china masala chai, bun maska & buttermilk stacks.' },
+      { start: 11, end: 16, label: '11:00 – 16:00', name: 'All-Day World Kitchen', desc: 'Double smash burgers, har gow baskets & wok noodles.' },
+      { start: 16, end: 19, label: '16:00 – 19:00', name: 'Chai Hour', desc: 'Cracked Punjabi samosas, cutting chai flights & vinyl.' },
+      { start: 19, end: 23, label: '19:00 – 23:00', name: 'Copper Pots & Late Lights', desc: 'Butter chicken handis, garlic naan & amber candlelight.' }
+    ];
+
+    // Non-linear per-dish pacing curves
+    const DEFAULT_CURVE = { settleEnd: 0.12, explodeEnd: 0.48, holdEnd: 0.74 };
+
+    function easeOutPower2(t) { return 1 - (1 - t) * (1 - t); }
+    function easeInOutPower2(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const root = document.documentElement;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const dishes = DEFAULT_DISHES;
+      const total = dishes.length;
+
+      const preloader = document.getElementById('preloader');
+      const preFill = document.getElementById('preloader-fill');
+      const preMeta = document.getElementById('preloader-meta');
+      const badge = document.getElementById('engine-badge');
+      const badgeText = document.getElementById('engine-badge-text');
+      const videoPool = document.getElementById('video-pool');
+      const frameCanvas = document.getElementById('frame-canvas');
+      const fallbackStage = document.getElementById('fallback-stage');
+      const fallbackImg = document.getElementById('fallback-img');
+      const fallbackImgB = document.getElementById('fallback-img-b');
+      const calloutsSvg = document.getElementById('callouts-svg');
+      const dialArc = document.getElementById('dial-progress-arc');
+      const filmStage = document.getElementById('film-stage');
+      const ARC_LEN = 2 * Math.PI * 186;
+
+      // Build dial & clock ticks
+      const dialTicks = document.getElementById('dial-ticks');
+      for (let i = 0; i < 72; i++) {
+        const a = (i / 72) * Math.PI * 2, maj = i % 6 === 0;
+        const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        l.setAttribute('x1', (200 + Math.cos(a) * (maj ? 174 : 179)).toFixed(1));
+        l.setAttribute('y1', (200 + Math.sin(a) * (maj ? 174 : 179)).toFixed(1));
+        l.setAttribute('x2', (200 + Math.cos(a) * 185).toFixed(1));
+        l.setAttribute('y2', (200 + Math.sin(a) * 185).toFixed(1));
+        l.setAttribute('stroke', maj ? 'rgba(246,241,234,0.38)' : 'rgba(246,241,234,0.13)');
+        l.setAttribute('stroke-width', maj ? '1.3' : '0.8');
+        dialTicks.appendChild(l);
+      }
+
+      const clockTicks = document.getElementById('clock-ticks');
+      for (let h = 0; h < 24; h++) {
+        const a = ((h / 24) * 360 - 90) * Math.PI / 180, maj = h % 6 === 0;
+        const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        l.setAttribute('x1', (180 + Math.cos(a) * (maj ? 148 : 153)).toFixed(1));
+        l.setAttribute('y1', (180 + Math.sin(a) * (maj ? 148 : 153)).toFixed(1));
+        l.setAttribute('x2', (180 + Math.cos(a) * 160).toFixed(1));
+        l.setAttribute('y2', (180 + Math.sin(a) * 160).toFixed(1));
+        l.setAttribute('stroke', maj ? 'rgba(246,241,234,0.5)' : 'rgba(246,241,234,0.16)');
+        l.setAttribute('stroke-width', maj ? '1.6' : '0.9');
+        clockTicks.appendChild(l);
+      }
+
+      // Render Right Rail, Mobile Pills & Passport Cards
+      const railEl = document.getElementById('hero-rail');
+      const mobilePillsEl = document.getElementById('mobile-dish-pills');
+      const passportEl = document.getElementById('passport-grid');
+      let lenis = null;
+
+      function scrollToDish(idx) {
+        const track = document.getElementById('hero-track');
+        const max = track.offsetHeight - window.innerHeight;
+        const target = track.offsetTop + max * ((idx + 0.52) / total);
+        if (lenis) lenis.scrollTo(target, { duration: 1.1 });
+        else window.scrollTo({ top: target, behavior: 'smooth' });
+      }
+
+      dishes.forEach((d, idx) => {
+        const rb = document.createElement('button');
+        rb.type = 'button'; rb.className = 'rail-item' + (idx === 0 ? ' active' : '');
+        rb.innerHTML = `<span class="rail-num tabular">${d.num}</span><span class="rail-name">${d.titleTop} ${d.titleAccent}</span><span class="rail-cc">${d.cc}</span>`;
+        rb.onclick = () => scrollToDish(idx);
+        railEl.appendChild(rb);
+
+        const pb = document.createElement('button');
+        pb.type = 'button'; pb.className = 'dish-pill-btn' + (idx === 0 ? ' active' : '');
+        pb.textContent = `${d.num} ${d.titleAccent}`;
+        pb.onclick = () => scrollToDish(idx);
+        mobilePillsEl.appendChild(pb);
+
+        const card = document.createElement('button');
+        card.type = 'button'; card.className = 'passport-card'; card.style.setProperty('--card-accent', d.accent);
+        card.innerHTML = `<div class="passport-top"><span>PLATE ${d.num}</span><span class="passport-stamp">${d.cc} · ${d.city}</span></div><div class="passport-img-wrap"><img src="${d.poster}" alt="${d.titleTop} ${d.titleAccent}" loading="lazy"/></div><div><div class="passport-name">${d.titleTop} <em>${d.titleAccent}</em></div><div class="passport-foot"><span class="passport-origin tabular">${d.coords}</span><span class="passport-price tabular">$${d.price}</span></div></div>`;
+        card.onclick = () => scrollToDish(idx);
+        passportEl.appendChild(card);
+      });
+
+      const railItems = [...railEl.children];
+      const pillItems = [...mobilePillsEl.children];
+
+      // =========================================================================
+      // 13-CLIP MEDIA LOADER (AUTO-DETECTS REAL CLIPS IN media/hero/)
+      // =========================================================================
+      let mediaMode = 'fallback'; // 'video' | 'frames' | 'fallback'
+      let config = null;
+      const clipVideos = {}; // key -> { el, dur, loaded }
+      const clipFrames = {}; // key -> Image[]
+      let activeClipKey = null;
+      let targetClipTime = 0;
+
+      async function probeMedia() {
+        try {
+          const res = await fetch('media/hero/config.json', { cache: 'no-store' });
+          if (!res.ok) throw new Error('no config');
+          config = await res.json();
+        } catch {
+          preFill.style.width = '100%';
+          preMeta.textContent = 'Preview mode ready';
+          setTimeout(() => preloader.classList.add('done'), 260);
+          return;
+        }
+
+        const keys = [];
+        for (let i = 1; i <= 7; i++) {
+          const n = String(i).padStart(2, '0');
+          keys.push(`e${n}`);
+          if (i < 7) keys.push(`t${n}`);
+        }
+
+        if (config.mode === 'video') {
+          let found = 0;
+          for (let k = 0; k < keys.length; k++) {
+            const key = keys[k];
+            const url = `media/hero/${key}.mp4`;
+            try {
+              const r = await fetch(url);
+              if (r.ok && (r.headers.get('content-type') || '').includes('video')) {
+                const blob = await r.blob();
+                const objUrl = URL.createObjectURL(blob);
+                const v = document.createElement('video');
+                v.className = 'scrub-video';
+                v.src = objUrl;
+                v.muted = true;
+                v.playsInline = true;
+                v.preload = 'auto';
+                videoPool.appendChild(v);
+                await new Promise(resolve => {
+                  v.addEventListener('loadedmetadata', resolve, { once: true });
+                  v.addEventListener('error', resolve, { once: true });
+                  setTimeout(resolve, 2000);
+                });
+                clipVideos[key] = { el: v, dur: v.duration || 3, loaded: true };
+                found++;
+              }
+            } catch {}
+            preFill.style.width = `${Math.round(((k + 1) / keys.length) * 100)}%`;
+            preMeta.textContent = found > 0 ? `Loading film clip ${found} / ${keys.length}…` : 'Checking media/hero/…';
+          }
+
+          if (found > 0) {
+            mediaMode = 'video';
+            fallbackStage.style.display = 'none';
+            badge.classList.add('live');
+            badgeText.textContent = `Live Film Scrub · ${found}/13 clips loaded`;
+          }
+        } else if (config.mode === 'frames') {
+          // Probe first frame of e01
+          try {
+            const test = await fetch('media/hero/frames/e01/0001.webp', { method: 'HEAD' });
+            if (test.ok) {
+              mediaMode = 'frames';
+              fallbackStage.style.display = 'none';
+              frameCanvas.classList.add('active');
+              badge.classList.add('live');
+              badgeText.textContent = 'Live Canvas Sequence Active';
+              // Preload e01 first for fast boot, others in background
+              await loadFrameSeq('e01', config.frameCounts?.e01 || 60);
+              keys.slice(1).forEach(k => loadFrameSeq(k, config.frameCounts?.[k] || 48));
+            }
+          } catch {}
+        }
+
+        preFill.style.width = '100%';
+        setTimeout(() => preloader.classList.add('done'), 260);
+      }
+
+      async function loadFrameSeq(key, count) {
+        const arr = [];
+        for (let i = 1; i <= count; i++) {
+          const img = new Image();
+          img.src = `media/hero/frames/${key}/${String(i).padStart(4, '0')}.webp`;
+          arr.push(img);
+        }
+        clipFrames[key] = arr;
+      }
+
+      // Draw SVG leader lines + labels
+      let currentDishIdx = -1;
+      function buildCallouts(d) {
+        calloutsSvg.innerHTML = d.callouts.map((c, i) => {
+          const dx = c.align === 'end' ? -12 : 12;
+          return `<g class="callout-group" data-i="${i}">
+            <circle cx="${c.ax}" cy="${c.ay}" r="4.5" style="opacity:0"/>
+            <line x1="${c.ax}" y1="${c.ay}" x2="${c.lx}" y2="${c.ly}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="opacity:0"/>
+            <text x="${c.lx + dx}" y="${c.ly + 4}" text-anchor="${c.align}" style="opacity:0">${c.text}</text>
+          </g>`;
+        }).join('');
+      }
+
+      function updateCalloutReveal(amount) {
+        const show = Math.max(0, Math.min(1, amount));
+        calloutsSvg.querySelectorAll('.callout-group').forEach(g => {
+          const c = g.querySelector('circle');
+          const l = g.querySelector('line');
+          const t = g.querySelector('text');
+          c.style.opacity = show;
+          l.style.opacity = show;
+          l.style.strokeDashoffset = (100 * (1 - show)).toFixed(1);
+          t.style.opacity = show > 0.35 ? ((show - 0.35) / 0.65).toFixed(2) : 0;
+        });
+      }
+
+      function setActiveDish(idx) {
+        if (idx === currentDishIdx) return;
+        currentDishIdx = idx;
+        const d = dishes[idx];
+        root.style.setProperty('--accent', d.accent);
+        root.style.setProperty('--accent-glow', d.glow);
+        document.getElementById('dish-cc').textContent = d.cc;
+        document.getElementById('dish-eyebrow').textContent = d.eyebrow;
+        document.getElementById('dish-title-top').textContent = d.titleTop;
+        document.getElementById('dish-title-accent').textContent = d.titleAccent;
+        document.getElementById('dish-desc').textContent = d.desc;
+        document.getElementById('dish-price').innerHTML = `<sup>$</sup>${d.price}`;
+        document.getElementById('dish-note').textContent = d.note;
+        document.getElementById('dish-city').textContent = d.city;
+        document.getElementById('dish-coords').textContent = d.coords;
+        document.getElementById('counter-current').textContent = d.num;
+        fallbackImg.src = d.poster;
+        fallbackImg.alt = `${d.titleTop} ${d.titleAccent}`;
+        if (d.posterExploded) {
+          fallbackImgB.src = d.posterExploded;
+          fallbackImgB.style.display = 'block';
+        } else {
+          fallbackImgB.style.display = 'none';
+          fallbackImgB.style.opacity = '0';
+        }
+        railItems.forEach((el, i) => el.classList.toggle('active', i === idx));
+        pillItems.forEach((el, i) => el.classList.toggle('active', i === idx));
+        buildCallouts(d);
+      }
+
+      // Render active clip frame or fallback still with pacing curve
+      const fCtx = frameCanvas.getContext('2d');
+      function resizeFrameCanvas() {
+        frameCanvas.width = window.innerWidth * Math.min(devicePixelRatio || 1, 2);
+        frameCanvas.height = window.innerHeight * Math.min(devicePixelRatio || 1, 2);
+      }
+      resizeFrameCanvas();
+      window.addEventListener('resize', resizeFrameCanvas);
+
+      function updateHero(p) {
+        const clamped = Math.max(0, Math.min(1, p));
+        document.getElementById('hero-progress-fill').style.width = `${(clamped * 100).toFixed(2)}%`;
+        dialArc.style.strokeDashoffset = (ARC_LEN * (1 - Math.max(0.05, clamped))).toFixed(1);
+
+        const scaled = clamped * total;
+        const idx = Math.min(total - 1, Math.floor(scaled));
+        const local = Math.min(1, scaled - idx);
+        const curve = (config?.curves?.[idx]) || DEFAULT_CURVE;
+        const n = String(idx + 1).padStart(2, '0');
+        setActiveDish(idx);
+
+        const phaseEl = document.getElementById('phase-chip');
+        let clipKey = `e${n}`;
+        let clipProgress = 0;
+        let calloutAmt = 0;
+
+        if (local < curve.settleEnd) {
+          phaseEl.textContent = 'ASSEMBLED';
+          clipKey = `e${n}`;
+          clipProgress = 0;
+          calloutAmt = 0;
+        } else if (local < curve.explodeEnd) {
+          phaseEl.textContent = 'EXPLODING';
+          clipKey = `e${n}`;
+          clipProgress = easeOutPower2((local - curve.settleEnd) / (curve.explodeEnd - curve.settleEnd));
+          calloutAmt = clipProgress > 0.72 ? (clipProgress - 0.72) / 0.28 : 0;
+        } else if (local < curve.holdEnd) {
+          phaseEl.textContent = 'EXPLODED VIEW';
+          clipKey = `e${n}`;
+          clipProgress = 1;
+          calloutAmt = 1;
+        } else {
+          phaseEl.textContent = idx < total - 1 ? 'TRANSITION' : 'FINALE';
+          clipKey = idx < total - 1 ? `t${n}` : `e${n}`;
+          clipProgress = idx < total - 1 ? easeInOutPower2((local - curve.holdEnd) / (1 - curve.holdEnd)) : 1;
+          calloutAmt = Math.max(0, 1 - (local - curve.holdEnd) / 0.12);
+        }
+
+        updateCalloutReveal(calloutAmt);
+
+        if (mediaMode === 'video' && clipVideos[clipKey]) {
+          if (activeClipKey !== clipKey) {
+            Object.values(clipVideos).forEach(o => o.el.classList.remove('active'));
+            clipVideos[clipKey].el.classList.add('active');
+            activeClipKey = clipKey;
+          }
+          targetClipTime = clipProgress * Math.max(0.01, clipVideos[clipKey].dur - 0.04);
+        } else if (mediaMode === 'frames' && clipFrames[clipKey]?.length) {
+          const seq = clipFrames[clipKey];
+          const fi = Math.min(seq.length - 1, Math.floor(clipProgress * (seq.length - 1)));
+          const img = seq[fi];
+          if (img.complete && img.naturalWidth > 0) {
+            fCtx.clearRect(0, 0, frameCanvas.width, frameCanvas.height);
+            const scale = Math.max(frameCanvas.width / img.naturalWidth, frameCanvas.height / img.naturalHeight);
+            const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+            fCtx.drawImage(img, (frameCanvas.width - w) / 2, (frameCanvas.height - h) / 2, w, h);
+          }
+        } else {
+          // Preview fallback scale/rotation curve mirroring real explosion pacing
+          // If a dish has both Assembled (A) and Exploded (B) keyframes, morph smoothly between them!
+          const s = local < curve.explodeEnd ? 0.90 + clipProgress * 0.16 : 1.06 + (local > curve.holdEnd ? (local - curve.holdEnd) * 0.65 : 0);
+          const rot = (local - 0.5) * 4;
+          const op = local > 0.85 ? Math.max(0, 1 - (local - 0.85) / 0.15) : 1;
+          const hasPair = Boolean(dishes[idx].posterExploded);
+          const explodeMix = hasPair ? (local < curve.settleEnd ? 0 : (local < curve.explodeEnd ? clipProgress : 1)) : 0;
+          fallbackImg.style.transform = `scale(${s.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+          fallbackImg.style.opacity = (op * (1 - explodeMix * 0.98)).toFixed(3);
+          if (hasPair) {
+            fallbackImgB.style.transform = `scale(${(s * 1.02).toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+            fallbackImgB.style.opacity = (op * explodeMix).toFixed(3);
+          }
+        }
+      }
+
+      // Smooth damped video.currentTime loop (prevents jerky native seeking)
+      function scrubLoop() {
+        if (mediaMode === 'video' && activeClipKey && clipVideos[activeClipKey]) {
+          const v = clipVideos[activeClipKey].el;
+          const diff = targetClipTime - v.currentTime;
+          if (Math.abs(diff) > 0.008) {
+            v.currentTime += diff * 0.22;
+          }
+        }
+        requestAnimationFrame(scrubLoop);
+      }
+      requestAnimationFrame(scrubLoop);
+
+      // Subtle pointer micro-parallax when idle
+      if (!prefersReduced && window.gsap) {
+        const px = gsap.quickTo(filmStage, 'x', { duration: 0.6, ease: 'power3.out' });
+        const py = gsap.quickTo(filmStage, 'y', { duration: 0.6, ease: 'power3.out' });
+        window.addEventListener('pointermove', e => {
+          px((e.clientX / window.innerWidth - 0.5) * -18);
+          py((e.clientY / window.innerHeight - 0.5) * -12);
+        }, { passive: true });
+      }
+
+      // Manifesto word illumination
+      const manEl = document.getElementById('manifesto-text');
+      const emSet = new Set(['cardamom,', 'ginger,', 'Assam', 'world', '—', 'Seven', 'cities.', 'One', 'generous', 'table.']);
+      manEl.innerHTML = manEl.textContent.trim().split(/\s+/).map(w => `<span class="word${emSet.has(w) ? ' em' : ''}">${w}</span>`).join(' ');
+
+      // Start media probe then wire scroll engine
+      await probeMedia();
+      setActiveDish(0);
+      updateHero(0.01);
+
+      window.addEventListener('scroll', () => {
+        document.getElementById('site-nav').classList.toggle('scrolled', window.scrollY > 40);
+      }, { passive: true });
+
+      if (!prefersReduced && window.Lenis && window.innerWidth > 900) {
+        lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+        lenis.on('scroll', () => { if (window.ScrollTrigger) ScrollTrigger.update(); });
+        if (window.gsap) { gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+      }
+
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.create({ trigger: '#hero-track', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: self => updateHero(self.progress) });
+        if (!prefersReduced) {
+          gsap.to('#manifesto-text .word', { opacity: 1, stagger: 0.04, ease: 'none', scrollTrigger: { trigger: '#manifesto', start: 'top 76%', end: 'center 38%', scrub: 0.5 } });
+        } else {
+          document.querySelectorAll('#manifesto-text .word').forEach(w => w.style.opacity = '1');
+        }
+        window.addEventListener('resize', () => ScrollTrigger.refresh());
+      } else {
+        const track = document.getElementById('hero-track');
+        window.addEventListener('scroll', () => updateHero(-track.getBoundingClientRect().top / Math.max(1, track.offsetHeight - window.innerHeight)), { passive: true });
+      }
+
+      // Brew picker
+      const bs = { strength: 'kadak', spice: 'masala', milk: 'whole' };
+      function syncBrew() {
+        const s = BREWS.strength[bs.strength], sp = BREWS.spice[bs.spice], m = BREWS.milk[bs.milk];
+        document.getElementById('lbl-strength').textContent = s.label;
+        document.getElementById('lbl-spice').textContent = sp.label;
+        document.getElementById('lbl-milk').textContent = m.label;
+        document.getElementById('brew-summary-title').textContent = `${s.prefix} ${sp.label} Chai`;
+        document.getElementById('brew-summary-notes').textContent = sp.note;
+        document.getElementById('brew-summary-price').textContent = `$${(5 + s.add + sp.add + m.add).toFixed(2)}`;
+        document.getElementById('meter-time').textContent = s.time;
+        document.getElementById('meter-intensity').textContent = s.int;
+        document.getElementById('meter-heat').textContent = sp.heat;
+        document.getElementById('cup-liquid-rect').style.transform = `scaleY(${s.fill})`;
+        document.getElementById('cup-liquid-rect').style.fill = s.color;
+        document.getElementById('cup-liquid-foam').setAttribute('cy', (198 - 102 * s.fill).toFixed(1));
+      }
+      document.querySelectorAll('.chip-row').forEach(r => r.querySelectorAll('.chip-btn').forEach(b => b.onclick = () => { r.querySelectorAll('.chip-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); bs[r.dataset.group] = b.dataset.val; syncBrew(); }));
+      syncBrew();
+
+      // Menu tabs
+      const tabsEl = document.getElementById('menu-tabs'), listEl = document.getElementById('menu-list');
+      const cats = Object.keys(MENU);
+      const drawMenu = c => listEl.innerHTML = MENU[c].map(i => `<div class="menu-item"><div><div class="menu-item-name"><span>${i.name}</span>${i.tag ? `<span class="tag ${i.tag === 'Signature' ? 'sig' : ''}">${i.tag}</span>` : ''}</div><div class="menu-item-desc">${i.desc}</div></div><div class="menu-item-price tabular">${i.price}</div></div>`).join('');
+      cats.forEach((c, idx) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'menu-tab' + (idx === 0 ? ' active' : ''); b.textContent = c; b.onclick = () => { tabsEl.querySelectorAll('.menu-tab').forEach(x => x.classList.remove('active')); b.classList.add('active'); drawMenu(c); }; tabsEl.appendChild(b); });
+      drawMenu(cats[0]);
+
+      // Live Day Clock
+      const winEl = document.getElementById('day-windows');
+      let previewHr = null;
+      DAY_WINDOWS.forEach(w => { const b = document.createElement('button'); b.type = 'button'; b.className = 'day-window'; b.innerHTML = `<span class="day-time tabular">${w.label}</span><div><div class="day-name">${w.name}</div><div class="day-desc">${w.desc}</div></div><span class="day-badge">Now</span>`; b.onclick = () => { previewHr = w.start + 1; syncClock(); }; winEl.appendChild(b); });
+      function syncClock() {
+        const now = new Date();
+        const hr = previewHr !== null ? previewHr : now.getHours() + now.getMinutes() / 60;
+        const realOpen = now.getHours() >= 7 && now.getHours() < 23;
+        document.getElementById('header-status-dot').classList.toggle('open', realOpen);
+        document.getElementById('header-status-text').textContent = realOpen ? 'Open · until 11 pm' : 'Closed · opens 7 am';
+        document.getElementById('clock-hand-group').style.transform = `rotate(${((hr / 24) * 360).toFixed(1)}deg)`;
+        document.getElementById('clock-live-time').textContent = `${String(Math.floor(hr)).padStart(2, '0')}:${previewHr !== null ? '00' : String(now.getMinutes()).padStart(2, '0')}`;
+        document.getElementById('clock-live-label').textContent = previewHr !== null ? 'PREVIEWING' : (realOpen ? 'NOW · OPEN' : 'NOW · CLOSED');
+        [...winEl.children].forEach((el, i) => el.classList.toggle('active', hr >= DAY_WINDOWS[i].start && hr < DAY_WINDOWS[i].end));
+      }
+      syncClock();
+
+      // Drawer & Modal
+      const drawer = document.getElementById('mobile-drawer'), toggle = document.getElementById('nav-toggle');
+      toggle.onclick = () => drawer.classList.toggle('open');
+      document.querySelectorAll('.js-drawer-link').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+      const modal = document.getElementById('booking-modal'), form = document.getElementById('booking-form'), confirm = document.getElementById('booking-confirm');
+      let slot = '07:30 PM';
+      document.getElementById('bk-date').value = new Date().toISOString().split('T')[0];
+      const openM = () => { form.hidden = false; confirm.hidden = true; modal.classList.add('open'); };
+      const closeM = () => modal.classList.remove('open');
+      document.querySelectorAll('.js-open-booking').forEach(b => b.addEventListener('click', openM));
+      document.getElementById('booking-close').onclick = closeM;
+      document.getElementById('booking-done').onclick = closeM;
+      modal.onclick = e => { if (e.target === modal) closeM(); };
+      document.querySelectorAll('.slot-btn').forEach(b => b.onclick = () => { document.querySelectorAll('.slot-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); slot = b.dataset.slot; });
+      form.onsubmit = e => {
+        e.preventDefault();
+        document.getElementById('confirm-code').textContent = 'CW-' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('confirm-summary').textContent = `${document.getElementById('bk-name').value} · ${document.getElementById('bk-guests').value} guests · ${document.getElementById('bk-date').value} at ${slot}`;
+        form.hidden = true; confirm.hidden = false;
+      };
+    });
+  </script>
+</body>
+</html>

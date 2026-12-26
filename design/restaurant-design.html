@@ -1,0 +1,3297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =========================================================================
+       1. DOCUMENT CONFIGURATION
+       VOLTA — Artisanal Italian Pasta House
+       Standalone single-file recreation inspired by the Brandmotion VOLTA concept.
+       All copy, dishes, prices, palettes, and optional photo URLs live in CONFIG.
+       ========================================================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#c63a28" id="theme-color-meta" />
+  <title>VOLTA — Handmade Italian Pasta House</title>
+  <meta name="description" content="Six handmade pastas on a tilted olive-wood board. Turn the board and discover Pomodoro, Basilico, Limone, Tartufo, Nero, and Carbonara." />
+
+  <!-- =========================================================================
+       2. FONT & EXTERNAL RESOURCE DECLARATIONS
+       Google Fonts with graceful high-craft system fallbacks (works offline too).
+       ========================================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       3. CSS VARIABLES & @property COLOR MORPHING
+       Registered custom properties let the browser smoothly cross-fade the
+       entire viewport palette whenever a new dish rolls to the front.
+       ========================================================================= */
+    @property --bg {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: #c63a28;
+    }
+    @property --bg-deep {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: #9e2919;
+    }
+    @property --ink {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: #fff9f2;
+    }
+    @property --ink-soft {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: rgba(255, 249, 242, 0.78);
+    }
+    @property --word {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: #f7efe5;
+    }
+    @property --accent {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: #1c479e;
+    }
+    @property --btn-bg {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: #fff9f2;
+    }
+    @property --btn-ink {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: #1b1715;
+    }
+    @property --line {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: rgba(255, 249, 242, 0.34);
+    }
+
+    :root {
+      /* Active dish palette (cross-faded on change) */
+      --bg: #c63a28;
+      --bg-deep: #9e2919;
+      --ink: #fff9f2;
+      --ink-soft: rgba(255, 249, 242, 0.78);
+      --word: #f7efe5;
+      --accent: #1c479e;
+      --btn-bg: #fff9f2;
+      --btn-ink: #1b1715;
+      --line: rgba(255, 249, 242, 0.34);
+
+      /* Fixed brand chrome tokens */
+      --cobalt: #1a449a;
+      --cobalt-deep: #122f6f;
+      --olive-bar: #1f3322;
+      --cream: #f8f2e8;
+      --espresso: #171412;
+
+      /* Typography */
+      --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      /* Radii & Motion */
+      --pill: 9999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-color: cubic-bezier(0.35, 0.05, 0.25, 1);
+      --header-h: 76px;
+    }
+
+    /* =========================================================================
+       4. GLOBAL STYLES & ACCESSIBILITY
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: --bg 0.75s var(--ease-color),
+                  --bg-deep 0.75s var(--ease-color),
+                  --ink 0.75s var(--ease-color),
+                  --ink-soft 0.75s var(--ease-color),
+                  --word 0.75s var(--ease-color),
+                  --accent 0.75s var(--ease-color),
+                  --btn-bg 0.75s var(--ease-color),
+                  --btn-ink 0.75s var(--ease-color),
+                  --line 0.75s var(--ease-color);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.5;
+    }
+
+    /* Subtle tactile paper/grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.032;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.9) 0.6px, transparent 0.6px);
+      background-size: 3px 3px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.82rem 1.55rem;
+      border-radius: var(--pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: transform 0.25s var(--ease-out),
+                  background-color 0.25s var(--ease-out),
+                  color 0.25s var(--ease-out),
+                  border-color 0.25s var(--ease-out),
+                  box-shadow 0.25s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .pill-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .pill-btn--solid {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border: 1.5px solid var(--btn-bg);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+    }
+
+    .pill-btn--outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+    }
+
+    .pill-btn--outline:hover {
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* =========================================================================
+       5. NAVIGATION / HEADER
+       Transparent over the hero; transitions into a sleek sticky dark
+       olive-green bar once the user scrolls into the menu panels.
+       ========================================================================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.2rem, 3.6vw, 3.2rem);
+      color: var(--ink);
+      transition: background-color 0.4s var(--ease-out),
+                  color 0.4s var(--ease-out),
+                  border-color 0.4s var(--ease-out),
+                  backdrop-filter 0.4s var(--ease-out),
+                  height 0.35s var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      height: 66px;
+      background-color: rgba(26, 46, 29, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #f8f2e8;
+      border-bottom-color: rgba(248, 242, 232, 0.12);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.08rem;
+      line-height: 1;
+      letter-spacing: 0;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    .brand:hover .brand-badge {
+      transform: rotate(-18deg) scale(1.06);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.2rem, 2.6vw, 2.6rem);
+    }
+
+    .nav-links a {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      position: relative;
+      padding: 0.35rem 0;
+      opacity: 0.9;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header-reserve {
+      padding: 0.62rem 1.3rem;
+      border-radius: var(--pill);
+      border: 1.5px solid currentColor;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out);
+    }
+
+    .header-reserve:hover {
+      background: currentColor;
+      color: var(--bg);
+      transform: translateY(-1px);
+    }
+
+    .site-header.is-scrolled .header-reserve:hover {
+      background: #f8f2e8;
+      color: #1a2e1d;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: currentColor;
+      transition: transform 0.3s var(--ease-out), opacity 0.2s ease;
+    }
+
+    .mobile-toggle.is-open span:first-child {
+      transform: translateY(3.25px) rotate(45deg);
+    }
+
+    .mobile-toggle.is-open span:last-child {
+      transform: translateY(-3.25px) rotate(-45deg);
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: var(--olive-bar);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-16px);
+      transition: opacity 0.35s var(--ease-out), transform 0.4s var(--ease-out);
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .mobile-drawer a {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 9vw, 3.2rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================================
+       6. HERO SECTION — INTERACTIVE OLIVE-WOOD BOARD STAGE
+       ========================================================================= */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(var(--header-h) + 0.6rem) clamp(1.2rem, 3.6vw, 3.2rem) clamp(1.1rem, 2.5vh, 1.9rem);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    /* Full-viewport Canvas 2D olive-oil pour layer behind board */
+    #oil-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Ambient vignette & radial sunlight glow */
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 60% at 52% 48%, rgba(255, 255, 255, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 90% 90% at 50% 105%, rgba(0, 0, 0, 0.22) 0%, transparent 60%);
+    }
+
+    /* Giant full-width condensed dish wordmark positioned cleanly above copy */
+    .hero-word-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      pointer-events: none;
+      overflow: hidden;
+      padding-top: calc(var(--header-h) + 0.5rem);
+    }
+
+    .hero-word {
+      font-family: var(--font-display);
+      font-size: clamp(4.6rem, 15.8vw, 14.5rem);
+      line-height: 0.84;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--word);
+      display: inline-flex;
+      justify-content: center;
+      white-space: nowrap;
+      will-change: transform;
+      transition: color 0.7s var(--ease-color);
+    }
+
+    .hero-word .letter-slot {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      padding: 0.04em 0.005em;
+    }
+
+    .hero-word .letter {
+      display: inline-block;
+      transform: translateY(0%);
+      opacity: 1;
+      transition: transform 0.62s var(--ease-out), opacity 0.45s ease;
+      will-change: transform, opacity;
+    }
+
+    .hero-word .letter.is-out {
+      transform: translateY(-108%);
+      opacity: 0;
+    }
+
+    .hero-word .letter.is-enter {
+      transform: translateY(108%);
+      opacity: 0;
+      transition: none;
+    }
+
+    /* Floating depth-of-field ingredient cutouts */
+    .hero-ingredients-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .float-item {
+      position: absolute;
+      will-change: transform, opacity;
+      transition: opacity 0.5s ease;
+      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.28));
+    }
+
+    .float-item.is-blur {
+      filter: blur(2.2px) drop-shadow(0 20px 26px rgba(0, 0, 0, 0.24));
+    }
+
+    .float-item svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Hero 3-column layout framing the central board */
+    .hero-grid {
+      position: relative;
+      z-index: 8;
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(230px, 310px) minmax(0, 1fr) minmax(210px, 265px);
+      align-items: center;
+      gap: clamp(1rem, 2.4vw, 2.5rem);
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    /* Left column copy & CTAs */
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      z-index: 12;
+      align-self: end;
+      padding-bottom: clamp(1.2rem, 3vh, 2.6rem);
+      animation: heroLift 0.9s var(--ease-out) both;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .hero-kicker::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 3.6vw, 3.45rem);
+      line-height: 1.02;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      min-height: 2.05em;
+      transition: opacity 0.3s ease, transform 0.45s var(--ease-out);
+    }
+
+    .hero-desc {
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: var(--ink-soft);
+      max-width: 34ch;
+      transition: opacity 0.3s ease;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.25rem;
+    }
+
+    .hero-spec {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .drag-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      padding: 0.42rem 0.9rem;
+      border-radius: var(--pill);
+      border: 1px solid var(--line);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      opacity: 0.88;
+    }
+
+    .drag-hint .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+
+    /* Center Stage: Rotating Majolica Medallion + Olive-Wood Board + 6-Plate Ring */
+    .hero-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 1 / 0.88;
+      max-width: 680px;
+      margin: 0 auto;
+      cursor: grab;
+      z-index: 5;
+      touch-action: none;
+    }
+
+    .hero-stage:active {
+      cursor: grabbing;
+    }
+
+    /* Cobalt-blue & white Italian ceramic majolica medallion */
+    .majolica-medallion {
+      position: absolute;
+      width: 72%;
+      aspect-ratio: 1;
+      top: 10%;
+      border-radius: 50%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.94;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.25));
+      will-change: transform;
+    }
+
+    /* Tilted 3D olive-wood board */
+    .olive-board-wrap {
+      position: absolute;
+      width: 96%;
+      aspect-ratio: 1.48 / 1;
+      bottom: 6%;
+      z-index: 2;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .olive-board {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      background:
+        url('./assets/olive-board.jpg') center / 126% 126% no-repeat,
+        radial-gradient(ellipse 70% 58% at 38% 35%, #d6a468 0%, #b57d42 48%, #7d4e24 90%, #5c3718 100%);
+      box-shadow:
+        0 18px 0 #5b3719,
+        0 22px 0 #452912,
+        0 42px 68px rgba(0, 0, 0, 0.44),
+        inset 0 3px 18px rgba(255, 228, 185, 0.28),
+        inset 0 -10px 28px rgba(42, 22, 8, 0.42);
+      overflow: hidden;
+    }
+
+    /* Natural olive-wood grain SVG overlay */
+    .olive-board svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.38;
+      mix-blend-mode: multiply;
+    }
+
+    /* 2D-projected orbital ring container */
+    .plate-ring {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .orbit-plate {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 48%;
+      aspect-ratio: 1;
+      margin-left: -24%;
+      margin-top: -24%;
+      will-change: transform, opacity, filter;
+      pointer-events: none;
+      transform-origin: center center;
+    }
+
+    .orbit-plate-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #f5efe6;
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.38),
+        0 4px 10px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .orbit-plate-inner img,
+    .orbit-plate-inner svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Swinging silver fork beside the front plate */
+    .silver-fork {
+      position: absolute;
+      right: 4%;
+      bottom: 8%;
+      width: 14%;
+      max-width: 82px;
+      z-index: 9;
+      pointer-events: none;
+      transform-origin: 50% 85%;
+      filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.34));
+      will-change: transform;
+    }
+
+    /* Right column price, vertical caption, and ingredients */
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: 1.15rem;
+      z-index: 12;
+      align-self: end;
+      padding-bottom: clamp(1.2rem, 3vh, 2.6rem);
+      animation: heroLift 0.9s var(--ease-out) 0.12s both;
+    }
+
+    .price-block {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      line-height: 0.9;
+    }
+
+    .price-currency {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-top: 0.35rem;
+      margin-right: 0.15rem;
+    }
+
+    .price-value {
+      font-family: var(--font-display);
+      font-size: clamp(3.6rem, 5.2vw, 5.1rem);
+      letter-spacing: -0.02em;
+    }
+
+    .vertical-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+      width: 100%;
+    }
+
+    .ingredienti-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .ingredienti-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .ingredienti-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .ingredienti-list li {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: transform 0.25s var(--ease-out), opacity 0.25s ease;
+    }
+
+    .ingredienti-list li:hover {
+      transform: translateX(-4px);
+    }
+
+    .ing-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.72rem;
+    }
+
+    /* =========================================================================
+       7. HERO BOTTOM CONTROLS — DISH TABS & ARROW BUTTONS
+       ========================================================================= */
+    .hero-bottom {
+      position: relative;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .dish-tabs {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.45rem, 1.4vw, 1.3rem);
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0.2rem 0;
+      max-width: calc(100% - 110px);
+    }
+
+    .dish-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dish-tab {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.42rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--pill);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      opacity: 0.56;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-out);
+    }
+
+    .dish-tab .tab-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.82rem;
+      letter-spacing: 0;
+    }
+
+    .dish-tab:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .dish-tab.is-active {
+      opacity: 1;
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-arrows {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .circle-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-out);
+    }
+
+    .circle-arrow:hover {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border-color: var(--btn-bg);
+      transform: scale(1.06);
+    }
+
+    /* =========================================================================
+       8. FOOD SECTIONS — 6 FULL-SCREEN STACKING MENU PANELS
+       Each panel sticks and scales subtly as the next dish glides over it.
+       ========================================================================= */
+    .menu-stack {
+      position: relative;
+      z-index: 10;
+    }
+
+    .menu-panel {
+      position: sticky;
+      top: 0;
+      min-height: 100svh;
+      width: 100%;
+      background: var(--panel-bg);
+      color: var(--panel-ink);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+      padding: calc(var(--header-h) + 2rem) clamp(1.5rem, 6vw, 6.5rem) clamp(3rem, 6vh, 5rem);
+      overflow: hidden;
+      box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.24);
+    }
+
+    .panel-watermark {
+      position: absolute;
+      left: 50%;
+      bottom: -0.14em;
+      transform: translateX(-50%);
+      font-family: var(--font-display);
+      font-size: clamp(5.5rem, 19vw, 18rem);
+      line-height: 0.85;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--panel-stroke);
+      opacity: 0.26;
+      pointer-events: none;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .panel-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+
+    .panel-plate-frame {
+      width: min(76vw, 490px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #f5efe6;
+      box-shadow:
+        0 34px 72px rgba(0, 0, 0, 0.34),
+        0 10px 22px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    .panel-plate-frame img,
+    .panel-plate-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .panel-index-tag {
+      position: absolute;
+      top: 4%;
+      left: 4%;
+      padding: 0.42rem 0.9rem;
+      border-radius: var(--pill);
+      border: 1px solid var(--panel-line);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .panel-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      max-width: 48ch;
+    }
+
+    .panel-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 7.2vw, 6.2rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: var(--panel-word);
+      letter-spacing: -0.01em;
+    }
+
+    .panel-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+      line-height: 1.15;
+      font-weight: 500;
+    }
+
+    .panel-desc {
+      font-size: 1rem;
+      line-height: 1.65;
+      opacity: 0.86;
+    }
+
+    .panel-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1.4rem;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--panel-line);
+      border-bottom: 1px solid var(--panel-line);
+    }
+
+    .panel-price {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+
+    .panel-spec {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.76;
+    }
+
+    .panel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.2rem;
+    }
+
+    .panel-btn-solid {
+      background: var(--panel-btn-bg);
+      color: var(--panel-btn-ink);
+      border: 1.5px solid var(--panel-btn-bg);
+    }
+
+    .panel-btn-outline {
+      background: transparent;
+      color: var(--panel-ink);
+      border: 1.5px solid var(--panel-line);
+    }
+
+    .panel-btn-outline:hover {
+      border-color: var(--panel-ink);
+    }
+
+    /* =========================================================================
+       9. RESTAURANT INFORMATION — LA SALA (WORD-LIT HEADLINE + PLATE BELT)
+       ========================================================================= */
+    .la-sala {
+      position: relative;
+      z-index: 20;
+      background: var(--cream);
+      color: var(--espresso);
+      padding: clamp(5rem, 11vh, 9rem) 0 clamp(4.5rem, 9vh, 7.5rem);
+      overflow: hidden;
+    }
+
+    .la-sala-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 clamp(1.4rem, 5vw, 3.5rem);
+    }
+
+    .section-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1.5px;
+      background: currentColor;
+    }
+
+    .lit-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.9vw, 4.2rem);
+      line-height: 1.12;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      max-width: 24ch;
+    }
+
+    .lit-word {
+      display: inline-block;
+      color: rgba(23, 20, 18, 0.2);
+      transition: color 0.35s ease;
+      margin-right: 0.22em;
+    }
+
+    .lit-word.is-lit {
+      color: var(--espresso);
+    }
+
+    .lit-word.is-accent.is-lit {
+      color: #c63a28;
+      font-style: italic;
+    }
+
+    .sala-note {
+      margin-top: 2rem;
+      max-width: 52ch;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(23, 20, 18, 0.72);
+    }
+
+    /* Conveyor belt of plates leaving the pass */
+    .plate-belt-wrap {
+      margin-top: clamp(3rem, 7vh, 5.2rem);
+      position: relative;
+      padding: 1.5rem 0;
+      border-top: 1px solid rgba(23, 20, 18, 0.12);
+      border-bottom: 1px solid rgba(23, 20, 18, 0.12);
+      overflow: hidden;
+    }
+
+    .plate-belt {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.4rem, 3.2vw, 3rem);
+      width: max-content;
+      animation: beltScroll 34s linear infinite;
+    }
+
+    .plate-belt-wrap:hover .plate-belt {
+      animation-play-state: paused;
+    }
+
+    .belt-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      width: clamp(180px, 19vw, 250px);
+      flex-shrink: 0;
+    }
+
+    .belt-plate {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 20px 42px rgba(23, 20, 18, 0.16);
+      overflow: hidden;
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .belt-card:hover .belt-plate {
+      transform: translateY(-8px) rotate(12deg);
+    }
+
+    .belt-plate svg,
+    .belt-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .belt-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--espresso);
+    }
+
+    /* =========================================================================
+       10. LA TAVOLA — ORBITING ROUND TABLE + COUNTING STATS
+       ========================================================================= */
+    .la-tavola {
+      position: relative;
+      z-index: 21;
+      background: #1a2d1f;
+      color: var(--cream);
+      padding: clamp(5rem, 11vh, 9rem) clamp(1.4rem, 5vw, 3.5rem);
+      overflow: hidden;
+    }
+
+    .tavola-grid {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .tavola-orbit-stage {
+      position: relative;
+      width: min(86vw, 480px);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .tavola-cloth {
+      position: absolute;
+      inset: 6%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 38% 32%, #fdf9f2 0%, #ede3d1 70%, #d8cbb2 100%);
+      box-shadow:
+        0 34px 70px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 2px rgba(26, 68, 154, 0.25),
+        inset 0 0 0 18px rgba(255, 255, 255, 0.3);
+    }
+
+    .tavola-center-mark {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      color: var(--cobalt);
+    }
+
+    .tavola-center-mark span {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .tavola-center-mark small {
+      display: block;
+      margin-top: 0.35rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: rgba(23, 20, 18, 0.72);
+    }
+
+    .tavola-ring {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+      z-index: 4;
+    }
+
+    .tavola-plate {
+      position: absolute;
+      width: 26%;
+      aspect-ratio: 1;
+      left: 50%;
+      top: 50%;
+      margin-left: -13%;
+      margin-top: -13%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .tavola-plate svg,
+    .tavola-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tavola-copy .section-eyebrow {
+      color: #f4d33d;
+    }
+
+    .tavola-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+      line-height: 1.06;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .tavola-desc {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(248, 242, 232, 0.78);
+      max-width: 44ch;
+      margin-bottom: 2.2rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.6rem 2rem;
+      border-top: 1px solid rgba(248, 242, 232, 0.18);
+      padding-top: 1.8rem;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.2vw, 3.6rem);
+      line-height: 1;
+      color: #f4d33d;
+      letter-spacing: 0.01em;
+    }
+
+    .stat-label {
+      margin-top: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(248, 242, 232, 0.72);
+    }
+
+    /* =========================================================================
+       11. RESERVATION INTERFACE
+       Interactive booking card with validation and confirmation state.
+       ========================================================================= */
+    .reserve-section {
+      position: relative;
+      z-index: 22;
+      background: #f5ecdc;
+      color: var(--espresso);
+      padding: clamp(5rem, 11vh, 8.5rem) clamp(1.4rem, 5vw, 3.5rem);
+    }
+
+    .reserve-card {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: #fffdf8;
+      border: 1px solid rgba(23, 20, 18, 0.1);
+      border-radius: 28px;
+      box-shadow: 0 32px 80px rgba(23, 20, 18, 0.1);
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      overflow: hidden;
+    }
+
+    .reserve-aside {
+      background: var(--cobalt);
+      color: #f8f2e8;
+      padding: clamp(2rem, 4.5vw, 3.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .reserve-aside h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      line-height: 0.94;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+
+    .reserve-aside p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.4;
+      color: rgba(248, 242, 232, 0.88);
+      margin-top: 0.8rem;
+    }
+
+    .reserve-hours {
+      border-top: 1px solid rgba(248, 242, 232, 0.24);
+      padding-top: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.86rem;
+      color: rgba(248, 242, 232, 0.86);
+    }
+
+    .reserve-hours strong {
+      display: block;
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #f4d33d;
+      margin-bottom: 0.15rem;
+    }
+
+    .reserve-form-wrap {
+      padding: clamp(2rem, 4.5vw, 3.5rem);
+    }
+
+    .reserve-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem 1.25rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .field--full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(23, 20, 18, 0.68);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid rgba(23, 20, 18, 0.16);
+      background: #fff;
+      color: var(--espresso);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px rgba(26, 68, 154, 0.14);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .reserve-submit {
+      grid-column: 1 / -1;
+      margin-top: 0.35rem;
+      background: #c63a28;
+      color: #fff;
+      border: none;
+      padding: 1rem 1.8rem;
+      border-radius: var(--pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: background-color 0.25s ease, transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+      box-shadow: 0 12px 26px rgba(198, 58, 40, 0.26);
+    }
+
+    .reserve-submit:hover {
+      background: #aa2e1f;
+      transform: translateY(-2px);
+    }
+
+    .reserve-error {
+      grid-column: 1 / -1;
+      font-size: 0.84rem;
+      color: #b42318;
+      display: none;
+    }
+
+    .reserve-error.is-visible {
+      display: block;
+    }
+
+    .reserve-success {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.1rem;
+      padding: 1rem 0;
+    }
+
+    .reserve-success.is-visible {
+      display: flex;
+      animation: heroLift 0.55s var(--ease-out) both;
+    }
+
+    .reserve-success h3 {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      line-height: 1.1;
+      color: var(--cobalt);
+    }
+
+    .ticket-box {
+      width: 100%;
+      padding: 1.2rem 1.4rem;
+      border-radius: 16px;
+      border: 1.5px dashed rgba(26, 68, 154, 0.4);
+      background: #f4f7fc;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    /* =========================================================================
+       12. COBALT FOOTER
+       ========================================================================= */
+    .site-footer {
+      position: relative;
+      z-index: 23;
+      background: var(--cobalt);
+      color: #f8f2e8;
+      padding: clamp(4rem, 9vh, 6.5rem) clamp(1.4rem, 5vw, 3.5rem) 2.2rem;
+      overflow: hidden;
+    }
+
+    .footer-top {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr repeat(3, 1fr);
+      gap: 2.5rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid rgba(248, 242, 232, 0.2);
+    }
+
+    .footer-brand-note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.2rem;
+      line-height: 1.45;
+      color: rgba(248, 242, 232, 0.86);
+      max-width: 30ch;
+      margin-top: 0.85rem;
+    }
+
+    .footer-col h4 {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #f4d33d;
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: rgba(248, 242, 232, 0.82);
+    }
+
+    .footer-col a:hover {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 23vw, 22rem);
+      line-height: 0.78;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-align: center;
+      color: rgba(248, 242, 232, 0.94);
+      margin: 1.6rem auto 1rem;
+      user-select: none;
+    }
+
+    .footer-bottom {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      color: rgba(248, 242, 232, 0.68);
+    }
+
+    /* Keyframes */
+    @keyframes heroLift {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    @keyframes beltScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* =========================================================================
+       16. RESPONSIVE BEHAVIOUR & REDUCED MOTION
+       ========================================================================= */
+    @media (max-width: 1120px) {
+      .hero-grid {
+        grid-template-columns: minmax(200px, 260px) minmax(0, 1fr) minmax(175px, 215px);
+      }
+      .menu-panel {
+        padding-left: clamp(1.4rem, 4vw, 3.2rem);
+        padding-right: clamp(1.4rem, 4vw, 3.2rem);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links,
+      .header-reserve {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding-top: calc(var(--header-h) + 0.5rem);
+      }
+
+      .hero-word-wrap {
+        align-items: flex-start;
+        padding-top: calc(var(--header-h) + 3.2rem);
+      }
+
+      .hero-word {
+        font-size: clamp(4.2rem, 21vw, 9.5rem);
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+        margin-top: 1.5rem;
+      }
+
+      .hero-stage {
+        order: 1;
+        max-width: 440px;
+        aspect-ratio: 1 / 0.86;
+      }
+
+      .hero-copy {
+        order: 2;
+        align-items: flex-start;
+        align-self: auto;
+        padding-bottom: 0;
+      }
+
+      .hero-meta {
+        order: 3;
+        align-items: flex-start;
+        align-self: auto;
+        padding-bottom: 0;
+        text-align: left;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding-top: 0.9rem;
+      }
+
+      .vertical-caption,
+      .ingredienti-box {
+        display: none;
+      }
+
+      .menu-panel {
+        position: relative;
+        grid-template-columns: 1fr;
+        text-align: left;
+        min-height: auto;
+        padding: 4.5rem 1.4rem 5rem;
+        gap: 2.2rem;
+      }
+
+      .panel-plate-frame {
+        width: min(82vw, 360px);
+      }
+
+      .tavola-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reserve-card {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-headline {
+        font-size: 2rem;
+        min-height: auto;
+      }
+      .hero-desc {
+        font-size: 0.88rem;
+      }
+      .reserve-form {
+        grid-template-columns: 1fr;
+      }
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+      .dish-tabs {
+        max-width: calc(100% - 98px);
+      }
+      .circle-arrow {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+        transition: none;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .plate-belt {
+        animation: none;
+      }
+      .hero-ingredients-layer {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================================
+       5. NAVIGATION / HEADER
+       ========================================================================= -->
+  <header class="site-header" id="site-header">
+    <a href="#top" class="brand" aria-label="VOLTA home">
+      <span class="brand-badge" aria-hidden="true">V</span>
+      <span>VOLTA</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#menu">Menu</a>
+      <a href="#la-sala">La Sala</a>
+      <a href="#la-tavola">La Tavola</a>
+      <a href="#visit">Visit</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#reserve" class="header-reserve">Reserve</a>
+      <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#menu">Menu</a>
+    <a href="#la-sala">La Sala</a>
+    <a href="#la-tavola">La Tavola</a>
+    <a href="#reserve">Reserve</a>
+    <a href="#visit">Visit</a>
+  </div>
+
+  <!-- =========================================================================
+       6. HERO SECTION — INTERACTIVE BOARD SHOWCASE
+       ========================================================================= -->
+  <main id="top">
+    <section class="hero" id="hero" aria-label="Interactive pasta showcase">
+      <canvas id="oil-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <!-- Giant full-width condensed dish wordmark -->
+      <div class="hero-word-wrap" aria-hidden="true">
+        <div class="hero-word" id="hero-word"></div>
+      </div>
+
+      <!-- 7 floating depth-of-field ingredient cutouts -->
+      <div class="hero-ingredients-layer" id="hero-ingredients" aria-hidden="true"></div>
+
+      <!-- 3-Column Hero Content -->
+      <div class="hero-grid">
+        <!-- Left Copy Column -->
+        <div class="hero-copy">
+          <div class="hero-kicker" id="hero-kicker">01 — IL MONDO · SIGNATURE WORLD</div>
+          <h1 class="hero-headline" id="hero-headline">Sunday sauce, every day.</h1>
+          <p class="hero-desc" id="hero-desc">
+            Bronze-cut spaghetti tossed in San Marzano tomatoes we cook down for six hours, torn basil, a snow of aged Parmigiano and a thread of new-season oil.
+          </p>
+          <div class="hero-ctas">
+            <a href="#reserve" class="pill-btn pill-btn--solid">Book a Table</a>
+            <a href="#dish-pomodoro" class="pill-btn pill-btn--outline" id="see-plate-btn">See the Plate</a>
+          </div>
+          <div class="hero-spec" id="hero-spec">BRONZE-CUT · 6-HOUR SAUCE · VEGETARIAN</div>
+          <div class="drag-hint" aria-hidden="true">
+            <span class="pulse-dot"></span>
+            <span>Drag to turn the board</span>
+          </div>
+        </div>
+
+        <!-- Center Stage: Majolica Medallion + Olive-Wood Board + 6-Plate Ring -->
+        <div class="hero-stage" id="hero-stage" role="region" aria-roledescription="carousel" aria-label="Six pasta dishes on an olive-wood board. Drag left or right, or use arrow keys to rotate.">
+          <!-- Rotating cobalt majolica ceramic medallion (procedural SVG) -->
+          <div class="majolica-medallion" id="majolica-medallion" aria-hidden="true"></div>
+
+          <!-- Tilted olive-wood board -->
+          <div class="olive-board-wrap" aria-hidden="true">
+            <div class="olive-board" id="olive-board">
+              <svg viewBox="0 0 600 400" preserveAspectRatio="none">
+                <defs>
+                  <filter id="woodGrain">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.14" numOctaves="3" seed="8" result="noise"/>
+                    <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.14  0 0 0 0 0.05  0 0 0 0.7 0"/>
+                  </filter>
+                </defs>
+                <rect width="600" height="400" filter="url(#woodGrain)"/>
+                <ellipse cx="260" cy="210" rx="190" ry="70" fill="none" stroke="#4a2c12" stroke-width="2" opacity="0.22"/>
+                <ellipse cx="305" cy="196" rx="260" ry="120" fill="none" stroke="#4a2c12" stroke-width="1.5" opacity="0.18"/>
+                <ellipse cx="280" cy="200" rx="115" ry="38" fill="none" stroke="#3c220c" stroke-width="2" opacity="0.24"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Projected 6-plate ring populated by JS -->
+          <div class="plate-ring" id="plate-ring"></div>
+
+          <!-- Swinging silver fork -->
+          <div class="silver-fork" id="silver-fork" aria-hidden="true">
+            <svg viewBox="0 0 80 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="forkMetal" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#8c929a"/>
+                  <stop offset="32%" stop-color="#f3f5f8"/>
+                  <stop offset="56%" stop-color="#b8bfc8"/>
+                  <stop offset="82%" stop-color="#e9edf2"/>
+                  <stop offset="100%" stop-color="#6f7680"/>
+                </linearGradient>
+              </defs>
+              <path d="M18 12C18 8 23 8 23 12V86C23 94 26 98 30 98V12C30 8 35 8 35 12V98C38 98 42 98 45 98V12C45 8 50 8 50 12V98C54 98 57 94 57 86V12C57 8 62 8 62 12V88C62 108 50 118 45 124V280C45 288 35 288 35 280V124C30 118 18 108 18 88V12Z" fill="url(#forkMetal)"/>
+              <rect x="37" y="138" width="2.5" height="128" rx="1.2" fill="#ffffff" opacity="0.55"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Meta Column -->
+        <div class="hero-meta">
+          <div class="price-block">
+            <span class="price-currency">€</span>
+            <span class="price-value" id="hero-price">16</span>
+          </div>
+          <div class="vertical-caption" id="hero-caption">pomodoro · san marzano</div>
+          <div class="ingredienti-box">
+            <div class="ingredienti-label">Ingredienti</div>
+            <ul class="ingredienti-list" id="hero-ingredienti-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Dish Tabs & Arrows -->
+      <div class="hero-bottom">
+        <div class="dish-tabs" id="dish-tabs" role="tablist" aria-label="Choose pasta dish"></div>
+        <div class="hero-arrows">
+          <button type="button" class="circle-arrow" id="prev-dish" aria-label="Previous dish">←</button>
+          <button type="button" class="circle-arrow" id="next-dish" aria-label="Next dish">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. MENU STACKING PANELS (Generated dynamically from CONFIG.dishes)
+         ========================================================================= -->
+    <section class="menu-stack" id="menu" aria-label="Full pasta menu"></section>
+
+    <!-- =========================================================================
+         9. LA SALA — DINING ROOM (Word-lit Headline + Plate Conveyor Belt)
+         ========================================================================= -->
+    <section class="la-sala" id="la-sala" aria-label="La Sala dining room">
+      <div class="la-sala-inner">
+        <div class="section-eyebrow">La Sala · The Dining Room</div>
+        <h2 class="lit-headline" id="lit-headline">
+          Six bronze-cut plates, made from scratch every morning, rolled across the pass warm and loud until the last table forgets the clock.
+        </h2>
+        <p class="sala-note">
+          At VOLTA, every course arrives on hand-thrown stoneware glazed in Sorrento cobalt. No tasting script, no hurried turns — just good olive oil, warm plates, and the clatter of silver forks down a long wooden table.
+        </p>
+      </div>
+
+      <div class="plate-belt-wrap" aria-label="Passing plates from the kitchen">
+        <div class="plate-belt" id="plate-belt"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         10. LA TAVOLA — ORBITING ROUND TABLE + COUNTING STATS
+         ========================================================================= -->
+    <section class="la-tavola" id="la-tavola" aria-label="La Tavola stats and story">
+      <div class="tavola-grid">
+        <div class="tavola-orbit-stage" aria-hidden="true">
+          <div class="tavola-cloth"></div>
+          <div class="tavola-ring" id="tavola-ring"></div>
+          <div class="tavola-center-mark">
+            <span>VOLTA</span>
+            <small>six plates · one table</small>
+          </div>
+        </div>
+
+        <div class="tavola-copy">
+          <div class="section-eyebrow">La Tavola · The Table</div>
+          <h2 class="tavola-title">Built around a single shared table.</h2>
+          <p class="tavola-desc">
+            We mill stone-ground semolina, simmer San Marzano tomatoes overnight, and crack Amalfi lemons right before service. Scroll gently and watch the table turn.
+          </p>
+
+          <div class="stats-grid" id="stats-grid">
+            <div>
+              <div class="stat-num" data-target="6" data-suffix=" hrs">0</div>
+              <div class="stat-label">Slow-simmered sauce</div>
+            </div>
+            <div>
+              <div class="stat-num" data-target="24" data-suffix=" mo">0</div>
+              <div class="stat-label">Aged Parmigiano</div>
+            </div>
+            <div>
+              <div class="stat-num" data-target="100" data-suffix="%">0</div>
+              <div class="stat-label">Bronze-cut fresh pasta</div>
+            </div>
+            <div>
+              <div class="stat-num" data-target="1968" data-suffix="">0</div>
+              <div class="stat-label">Family recipe heritage</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         11. RESERVATION INTERFACE
+         ========================================================================= -->
+    <section class="reserve-section" id="reserve" aria-label="Table reservation">
+      <div class="reserve-card">
+        <div class="reserve-aside">
+          <div>
+            <h2>Book your<br/>table.</h2>
+            <p>Pull up a chair beneath the lamps. Walk-ins welcome at the counter every evening.</p>
+          </div>
+
+          <div class="reserve-hours">
+            <div>
+              <strong>Hours</strong>
+              Tue – Sun · 12:00 – 15:00 &amp; 18:00 – 23:00
+            </div>
+            <div>
+              <strong>Address</strong>
+              Via dei Glicini 14, Brera · Milan
+            </div>
+            <div>
+              <strong>Direct Line</strong>
+              +39 02 5550 1842 · ciao@voltapasta.example
+            </div>
+          </div>
+        </div>
+
+        <div class="reserve-form-wrap">
+          <form class="reserve-form" id="reserve-form" novalidate>
+            <div class="field">
+              <label for="res-name">Full Name</label>
+              <input id="res-name" name="name" type="text" placeholder="Giulia Rossi" required />
+            </div>
+            <div class="field">
+              <label for="res-email">Email</label>
+              <input id="res-email" name="email" type="email" placeholder="giulia@example.com" required />
+            </div>
+            <div class="field">
+              <label for="res-date">Date</label>
+              <input id="res-date" name="date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="res-time">Time</label>
+              <select id="res-time" name="time" required>
+                <option value="12:30">12:30 · Lunch</option>
+                <option value="13:30">13:30 · Lunch</option>
+                <option value="18:30">18:30 · First Seating</option>
+                <option value="20:00" selected>20:00 · Dinner</option>
+                <option value="21:30">21:30 · Late Table</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="res-guests">Guests</label>
+              <select id="res-guests" name="guests">
+                <option value="2 Guests">2 Guests</option>
+                <option value="3 Guests">3 Guests</option>
+                <option value="4 Guests" selected>4 Guests</option>
+                <option value="6 Guests">6 Guests</option>
+                <option value="8 Guests (Long Table)">8 Guests (Long Table)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="res-seating">Seating</label>
+              <select id="res-seating" name="seating">
+                <option value="Olive-Wood Bar">Olive-Wood Bar</option>
+                <option value="Main Dining Room" selected>Main Dining Room</option>
+                <option value="Courtyard Terrace">Courtyard Terrace</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="res-note">Allergies or Celebration Note (Optional)</label>
+              <textarea id="res-note" name="note" placeholder="Birthday tiramisu, vegetarian menu, window seat..."></textarea>
+            </div>
+
+            <div class="reserve-error" id="reserve-error" role="alert">
+              Please enter your name, a valid email address, and select a date.
+            </div>
+
+            <button type="submit" class="reserve-submit">Confirm Reservation</button>
+          </form>
+
+          <div class="reserve-success" id="reserve-success" aria-live="polite">
+            <div class="section-eyebrow" style="margin-bottom:0;">Demo Booking Confirmed</div>
+            <h3>Ci vediamo presto.</h3>
+            <p style="color: rgba(23,20,18,0.74);">Your table is held in this interactive preview. No real email or payment was processed.</p>
+            <div class="ticket-box" id="ticket-box"></div>
+            <button type="button" class="pill-btn pill-btn--outline" id="reserve-reset" style="color:var(--espresso); border-color:rgba(23,20,18,0.3);">
+              Modify Reservation
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       12. COBALT FOOTER
+       ========================================================================= -->
+  <footer class="site-footer" id="visit">
+    <div class="footer-top">
+      <div>
+        <div class="brand">
+          <span class="brand-badge" aria-hidden="true">V</span>
+          <span>VOLTA</span>
+        </div>
+        <p class="footer-brand-note">
+          One plate at a time. Six Italian worlds served warm on stoneware.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#top">The Board</a></li>
+          <li><a href="#menu">Six Plates</a></li>
+          <li><a href="#la-sala">La Sala</a></li>
+          <li><a href="#la-tavola">La Tavola</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <ul>
+          <li>Via dei Glicini 14</li>
+          <li>Brera · 20121 Milan</li>
+          <li>Tue – Sun · 12:00 – 23:00</li>
+          <li>Closed Mondays</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>+39 02 5550 1842</li>
+          <li><a href="#reserve">Book a Table</a></li>
+          <li><a href="#reserve">Private Dining</a></li>
+          <li>Instagram · @voltapasta</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">VOLTA</div>
+
+    <div class="footer-bottom">
+      <span>© <span id="footer-year"></span> VOLTA Pasta House · Standalone Creative Recreation</span>
+      <span>Built with zero external JS libraries · Original procedural visuals</span>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       13. JAVASCRIPT CONFIGURATION
+       Edit restaurant details, dishes, prices, palettes, ingredients, and
+       optional real photography URLs (`imageUrl`) in one single place.
+       ========================================================================= */
+    const CONFIG = {
+      autoplayIntervalMs: 5600,
+      enableAutoplay: !new URLSearchParams(window.location.search).has('autoplay') ||
+                      new URLSearchParams(window.location.search).get('autoplay') !== '0',
+      dishes: [
+        {
+          id: 'pomodoro',
+          num: '01',
+          word: 'POMODORO',
+          subtitle: 'Spaghetti al Pomodoro',
+          kicker: '01 — IL MONDO · SIGNATURE WORLD',
+          headline: 'Sunday sauce, every day.',
+          desc: 'Bronze-cut spaghetti tossed in San Marzano tomatoes we cook down for six hours, torn basil, a snow of aged Parmigiano and a thread of new-season oil.',
+          price: '16',
+          caption: 'pomodoro · san marzano',
+          spec: 'BRONZE-CUT · 6-HOUR SAUCE · VEGETARIAN',
+          ingredients: [
+            { name: 'San Marzano tomato', color: '#d93829', icon: '●' },
+            { name: 'Genovese basil', color: '#2f6d34', icon: '❋' },
+            { name: 'Parmigiano 24 mesi', color: '#f3dfb4', icon: '◆' },
+            { name: 'Sweet garlic', color: '#f4ece1', icon: '◐' }
+          ],
+          palette: {
+            bg: '#c63a28',
+            bgDeep: '#982518',
+            ink: '#fff9f2',
+            inkSoft: 'rgba(255, 249, 242, 0.80)',
+            word: '#f7efe5',
+            accent: '#1a449a',
+            btnBg: '#fff9f2',
+            btnInk: '#1b1715',
+            line: 'rgba(255, 249, 242, 0.34)',
+            oil: '#e0532c'
+          },
+          artType: 'pomodoro',
+          imageUrl: '' // Optional: set to './assets/pomodoro.webp' to use photography
+        },
+        {
+          id: 'basilico',
+          num: '02',
+          word: 'BASILICO',
+          subtitle: 'Trofie al Pesto Genovese',
+          kicker: '02 — LA LIGURIA · FRESH HERB WORLD',
+          headline: 'Green, loud and handmade.',
+          desc: 'Hand-rolled trofie coated in cold-pounded young Genovese basil, toasted golden pine nuts, aged Pecorino and Parmigiano with Ligurian olive oil.',
+          price: '17',
+          caption: 'basilico · genova',
+          spec: 'HAND-ROLLED · POUNDED TO ORDER · VEGETARIAN',
+          ingredients: [
+            { name: 'Young basil', color: '#398a3f', icon: '❋' },
+            { name: 'Toasted pine nuts', color: '#e2c286', icon: '●' },
+            { name: 'Pecorino & Parmigiano', color: '#f4e8ca', icon: '◆' },
+            { name: 'Sweet garlic', color: '#f1ebe2', icon: '◐' }
+          ],
+          palette: {
+            bg: '#234a2b',
+            bgDeep: '#17331d',
+            ink: '#f6f4ec',
+            inkSoft: 'rgba(246, 244, 236, 0.80)',
+            word: '#e7f2df',
+            accent: '#d6a43c',
+            btnBg: '#f6f4ec',
+            btnInk: '#182b1c',
+            line: 'rgba(246, 244, 236, 0.32)',
+            oil: '#4f9c42'
+          },
+          artType: 'basilico',
+          imageUrl: ''
+        },
+        {
+          id: 'limone',
+          num: '03',
+          word: 'LIMONE',
+          subtitle: 'Tagliolini al Limone',
+          kicker: '03 — LA COSTIERA · CITRUS WORLD',
+          headline: 'Bright as an Amalfi noon.',
+          desc: 'Fine egg tagliolini in a silky butter-and-lemon emulsion with Amalfi zest, cracked pepper and Parmigiano. Light enough for a second plate.',
+          price: '18',
+          caption: 'limone · costiera',
+          spec: 'EGG PASTA · AMALFI LEMONS · VEGETARIAN',
+          ingredients: [
+            { name: 'Amalfi lemon', color: '#f7d538', icon: '●' },
+            { name: 'Candied zest', color: '#f4c025', icon: '❋' },
+            { name: 'Tellicherry pepper', color: '#2b2520', icon: '◆' },
+            { name: 'Parmigiano 24 mesi', color: '#f5e7c2', icon: '◐' }
+          ],
+          palette: {
+            bg: '#f4d33d',
+            bgDeep: '#d8b41c',
+            ink: '#171612',
+            inkSoft: 'rgba(23, 22, 18, 0.78)',
+            word: '#1a449a',
+            accent: '#1a449a',
+            btnBg: '#171612',
+            btnInk: '#fff9e6',
+            line: 'rgba(23, 22, 18, 0.28)',
+            oil: '#f9e15c'
+          },
+          artType: 'limone',
+          imageUrl: './assets/limone.jpg',
+          imageScale: 1.28
+        },
+        {
+          id: 'tartufo',
+          num: '04',
+          word: 'TARTUFO',
+          subtitle: 'Tagliatelle al Tartufo Nero',
+          kicker: '04 — L’UMBRIA · EARTH & WOODS',
+          headline: 'Quiet luxury on a fork.',
+          desc: 'Silky ribbon tagliatelle bathed in cultured butter and Parmigiano cream, finished tableside with dark ribbons of shaved black Umbrian truffle.',
+          price: '24',
+          caption: 'tartufo · norcia',
+          spec: 'FRESH TRUFFLE · CULTURED BUTTER · VEGETARIAN',
+          ingredients: [
+            { name: 'Black Umbrian truffle', color: '#2a221d', icon: '◆' },
+            { name: 'Alpine butter', color: '#f3e1b4', icon: '●' },
+            { name: 'Parmigiano cream', color: '#efe4cd', icon: '◐' },
+            { name: 'Cracked pepper', color: '#1b1714', icon: '❋' }
+          ],
+          palette: {
+            bg: '#4b3b30',
+            bgDeep: '#33271f',
+            ink: '#f9f2e7',
+            inkSoft: 'rgba(249, 242, 231, 0.78)',
+            word: '#e9d8bc',
+            accent: '#d4a657',
+            btnBg: '#f9f2e7',
+            btnInk: '#2a1f18',
+            line: 'rgba(249, 242, 231, 0.30)',
+            oil: '#8f6c47'
+          },
+          artType: 'tartufo',
+          imageUrl: ''
+        },
+        {
+          id: 'nero',
+          num: '05',
+          word: 'NERO',
+          subtitle: 'Spaghetti al Nero di Seppia',
+          kicker: '05 — LA LAGUNA · SEA & INK',
+          headline: 'Midnight pulled from the tide.',
+          desc: 'Glossy squid-ink spaghetti kissed with white wine, seared golden calamari rings, sweet Calabrian chili and finely torn flat-leaf parsley.',
+          price: '22',
+          caption: 'nero · venezia',
+          spec: 'SQUID INK · SEARED CALAMARI · COASTAL',
+          ingredients: [
+            { name: 'Venetian squid ink', color: '#161a20', icon: '●' },
+            { name: 'Seared calamari', color: '#eed7b9', icon: '◐' },
+            { name: 'Calabrian chili', color: '#c63528', icon: '◆' },
+            { name: 'Flat-leaf parsley', color: '#398042', icon: '❋' }
+          ],
+          palette: {
+            bg: '#171c24',
+            bgDeep: '#0d1016',
+            ink: '#f4f1ea',
+            inkSoft: 'rgba(244, 241, 234, 0.74)',
+            word: '#d9d5cc',
+            accent: '#c94a38',
+            btnBg: '#f4f1ea',
+            btnInk: '#12151c',
+            line: 'rgba(244, 241, 234, 0.28)',
+            oil: '#2c394b'
+          },
+          artType: 'nero',
+          imageUrl: ''
+        },
+        {
+          id: 'carbonara',
+          num: '06',
+          word: 'CARBONARA',
+          subtitle: 'Rigatoni alla Carbonara',
+          kicker: '06 — ROMA · LATE NIGHT CLASSIC',
+          headline: 'No cream. Just gold.',
+          desc: 'Al dente bronze-cut rigatoni glossed in velvety egg yolk and sharp Pecorino Romano, crisp caramelized guanciale and bold coarse black pepper.',
+          price: '19',
+          caption: 'carbonara · roma',
+          spec: 'GUANCIALE · PECORINO ROMANO · ROMAN',
+          ingredients: [
+            { name: 'Farm egg yolks', color: '#f3b72f', icon: '●' },
+            { name: 'Crisp guanciale', color: '#a84733', icon: '◆' },
+            { name: 'Pecorino Romano', color: '#f2e8cf', icon: '◐' },
+            { name: 'Black peppercorn', color: '#26201c', icon: '❋' }
+          ],
+          palette: {
+            bg: '#c77c20',
+            bgDeep: '#995a0e',
+            ink: '#fffaf0',
+            inkSoft: 'rgba(255, 250, 240, 0.82)',
+            word: '#fff2cc',
+            accent: '#3e2314',
+            btnBg: '#fffaf0',
+            btnInk: '#2a1a0b',
+            line: 'rgba(255, 250, 240, 0.34)',
+            oil: '#e9a734'
+          },
+          artType: 'carbonara',
+          imageUrl: './assets/carbonara.jpg',
+          imageScale: 1.12
+        }
+      ]
+    };
+
+    /* -------------------------------------------------------------------------
+       Procedural high-craft SVG visual generators (zero broken links)
+       Each plate shares matching stoneware rim, cobalt stripe, and lighting.
+       ------------------------------------------------------------------------- */
+    function buildPlateSVG(dish) {
+      if (dish.imageUrl) {
+        const s = dish.imageScale || 1.18;
+        return `<img src="${dish.imageUrl}" alt="${dish.subtitle}" loading="lazy" style="transform:scale(${s}); transform-origin:center;" />`;
+      }
+
+      const id = dish.artType;
+      let noodles = '';
+      let garnish = '';
+
+      if (id === 'pomodoro') {
+        noodles = `
+          <circle cx="200" cy="200" r="142" fill="#b72f1e"/>
+          <path d="M90 190 C140 85, 260 85, 310 190 C250 130, 150 265, 90 190Z" fill="#d9442e" opacity="0.9"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M96 172 C145 102, 265 102, 304 185 C262 252, 145 270, 102 212 C122 146, 250 130, 286 196" stroke="#f4c76b" stroke-width="14"/>
+            <path d="M112 222 C146 142, 260 116, 294 176 C248 268, 128 248, 114 166 C168 118, 254 146, 272 220" stroke="#e45735" stroke-width="13" opacity="0.92"/>
+            <path d="M126 164 C180 120, 245 150, 268 206 C236 254, 150 250, 134 190 C166 150, 224 156, 240 202" stroke="#f6cf78" stroke-width="11"/>
+            <path d="M138 214 C162 162, 232 146, 256 184 C236 232, 168 242, 148 198" stroke="#cc3420" stroke-width="12"/>
+            <path d="M150 176 C188 148, 228 168, 236 206 C214 232, 172 226, 164 194" stroke="#f8d88a" stroke-width="9"/>
+          </g>`;
+        garnish = `
+          <g>
+            <ellipse cx="164" cy="146" rx="18" ry="11" transform="rotate(-24 164 146)" fill="#2d6e35"/>
+            <ellipse cx="242" cy="240" rx="20" ry="12" transform="rotate(32 242 240)" fill="#3b8543"/>
+            <ellipse cx="212" cy="166" rx="15" ry="9" transform="rotate(14 212 166)" fill="#285d2e"/>
+            <circle cx="148" cy="232" r="14" fill="#d92b21"/>
+            <circle cx="143" cy="227" r="4" fill="#ff8f80" opacity="0.7"/>
+            <circle cx="258" cy="164" r="12" fill="#e03227"/>
+            <circle cx="254" cy="160" r="3.5" fill="#ff9a8d" opacity="0.7"/>
+            <g fill="#fff6df" opacity="0.9">
+              <circle cx="188" cy="198" r="2.6"/><circle cx="204" cy="186" r="2.2"/><circle cx="222" cy="204" r="2.4"/>
+              <circle cx="176" cy="212" r="2"/><circle cx="212" cy="224" r="2.3"/><circle cx="195" cy="172" r="1.9"/>
+              <circle cx="236" cy="188" r="2.1"/><circle cx="166" cy="184" r="2.2"/><circle cx="198" cy="216" r="2.6"/>
+            </g>
+          </g>`;
+      } else if (id === 'basilico') {
+        noodles = `
+          <circle cx="200" cy="200" r="142" fill="#356e32"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M98 182 C136 106, 264 106, 302 184 C272 260, 140 272, 104 208 C126 140, 248 128, 282 198" stroke="#6aa84f" stroke-width="18"/>
+            <path d="M114 218 C148 136, 256 122, 288 182 C252 260, 134 242, 120 166 C168 124, 248 148, 264 216" stroke="#3c7d36" stroke-width="16"/>
+            <path d="M132 164 C180 124, 242 148, 262 204 C232 246, 152 242, 136 188" stroke="#85bf58" stroke-width="15"/>
+            <path d="M150 182 C188 152, 228 168, 238 206 C214 234, 170 228, 162 194" stroke="#4f9440" stroke-width="14"/>
+          </g>`;
+        garnish = `
+          <g>
+            <ellipse cx="198" cy="164" rx="22" ry="12" transform="rotate(-18 198 164)" fill="#245724"/>
+            <ellipse cx="226" cy="186" rx="19" ry="10" transform="rotate(34 226 186)" fill="#499a44"/>
+            <ellipse cx="164" cy="236" rx="17" ry="9" transform="rotate(24 164 236)" fill="#2b6b2b"/>
+            <g fill="#f0d394">
+              <ellipse cx="152" cy="166" rx="6" ry="3.5" transform="rotate(-32 152 166)"/>
+              <ellipse cx="246" cy="158" rx="6" ry="3.5" transform="rotate(22 246 158)"/>
+              <ellipse cx="256" cy="222" rx="6" ry="3.5" transform="rotate(-14 256 222)"/>
+              <ellipse cx="182" cy="214" rx="6" ry="3.5" transform="rotate(42 182 214)"/>
+              <ellipse cx="212" cy="244" rx="5.5" ry="3.2" transform="rotate(-8 212 244)"/>
+              <ellipse cx="134" cy="202" rx="5.5" ry="3.2" transform="rotate(18 134 202)"/>
+            </g>
+            <g fill="#f8f0d8" opacity="0.9">
+              <rect x="174" y="182" width="12" height="4" rx="2" transform="rotate(-18 174 182)"/>
+              <rect x="218" y="218" width="14" height="4" rx="2" transform="rotate(28 218 218)"/>
+            </g>
+          </g>`;
+      } else if (id === 'limone') {
+        noodles = `
+          <circle cx="200" cy="200" r="142" fill="#efd886"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M98 184 C140 102, 260 102, 302 184 C264 260, 140 266, 102 204 C124 142, 246 128, 282 198" stroke="#f7cf54" stroke-width="14"/>
+            <path d="M116 218 C152 140, 254 124, 286 184 C250 258, 136 242, 122 168 C168 124, 248 148, 264 218" stroke="#f9e69b" stroke-width="12"/>
+            <path d="M132 166 C182 124, 242 150, 262 204 C232 248, 154 242, 138 188" stroke="#e9b936" stroke-width="12"/>
+            <path d="M150 182 C188 152, 228 168, 238 206 C214 234, 170 228, 162 194" stroke="#fbedb0" stroke-width="10"/>
+          </g>`;
+        garnish = `
+          <g>
+            <g transform="translate(244 152) rotate(24)">
+              <circle cx="0" cy="0" r="24" fill="#f2c400"/>
+              <circle cx="0" cy="0" r="19" fill="#fff7cc"/>
+              <circle cx="0" cy="0" r="16" fill="#fbe04b"/>
+              <path d="M-15 0H15M0 -15V15M-11 -11L11 11M11 -11L-11 11" stroke="#fff7cc" stroke-width="2.2"/>
+            </g>
+            <g fill="#f6c700">
+              <rect x="150" y="172" width="11" height="2.4" rx="1.2" transform="rotate(34 150 172)"/>
+              <rect x="192" y="148" width="10" height="2.4" rx="1.2" transform="rotate(-18 192 148)"/>
+              <rect x="208" y="218" width="12" height="2.4" rx="1.2" transform="rotate(42 208 218)"/>
+              <rect x="164" y="232" width="11" height="2.4" rx="1.2" transform="rotate(-24 164 232)"/>
+            </g>
+            <g fill="#2c241b">
+              <circle cx="176" cy="196" r="2"/><circle cx="196" cy="208" r="2.2"/><circle cx="222" cy="192" r="1.9"/>
+              <circle cx="186" cy="176" r="1.7"/><circle cx="152" cy="212" r="2"/><circle cx="234" cy="226" r="2"/>
+            </g>
+          </g>`;
+      } else if (id === 'tartufo') {
+        noodles = `
+          <circle cx="200" cy="200" r="142" fill="#d9c6a3"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M98 184 C140 104, 260 104, 302 184 C264 260, 140 266, 102 206 C126 142, 248 128, 282 198" stroke="#f0e1c0" stroke-width="20"/>
+            <path d="M116 218 C152 142, 256 126, 286 184 C250 258, 134 242, 122 168" stroke="#cfb68a" stroke-width="18"/>
+            <path d="M134 166 C182 126, 242 150, 260 206 C230 248, 152 242, 138 188" stroke="#f7ebd0" stroke-width="16"/>
+            <path d="M150 184 C188 154, 228 168, 238 206" stroke="#c3a776" stroke-width="14"/>
+          </g>`;
+        garnish = `
+          <g>
+            <path d="M156 154 C172 138, 198 148, 190 172 C178 188, 146 174, 156 154Z" fill="#2c221c"/>
+            <path d="M214 166 C238 154, 256 180, 238 198 C216 208, 200 182, 214 166Z" fill="#231a15"/>
+            <path d="M168 204 C188 192, 212 214, 194 236 C172 244, 156 220, 168 204Z" fill="#362a22"/>
+            <path d="M226 214 C244 206, 258 228, 242 242 C226 248, 214 228, 226 214Z" fill="#281f19"/>
+            <g fill="none" stroke="#85705e" stroke-width="1.2" opacity="0.55">
+              <path d="M162 162 C172 156, 182 164, 178 172"/>
+              <path d="M220 176 C230 170, 238 182, 232 190"/>
+              <path d="M174 214 C184 210, 194 220, 188 228"/>
+            </g>
+          </g>`;
+      } else if (id === 'nero') {
+        noodles = `
+          <circle cx="200" cy="200" r="142" fill="#181c22"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M98 184 C140 104, 260 104, 302 184 C264 260, 140 266, 102 206 C126 142, 248 128, 282 198" stroke="#2c3340" stroke-width="14"/>
+            <path d="M116 218 C152 142, 256 126, 286 184 C250 258, 134 242, 122 168" stroke="#0e1116" stroke-width="13"/>
+            <path d="M132 166 C182 124, 242 150, 262 204 C232 248, 154 242, 138 188" stroke="#3c4657" stroke-width="10"/>
+            <path d="M150 184 C188 154, 228 168, 238 206 C214 234, 170 228, 162 194" stroke="#1e242e" stroke-width="12"/>
+          </g>`;
+        garnish = `
+          <g>
+            <circle cx="164" cy="166" r="18" fill="none" stroke="#f0d9bc" stroke-width="10"/>
+            <circle cx="242" cy="194" r="16" fill="none" stroke="#e9c89f" stroke-width="9"/>
+            <circle cx="192" cy="236" r="17" fill="none" stroke="#f4e0c7" stroke-width="9"/>
+            <g fill="#d1382c">
+              <circle cx="198" cy="176" r="3.6"/><circle cx="222" cy="158" r="3"/><circle cx="152" cy="222" r="3.2"/>
+            </g>
+            <g fill="#4c9d4e">
+              <circle cx="216" cy="212" r="4"/><circle cx="176" cy="198" r="3.5"/><circle cx="236" cy="236" r="3.8"/>
+            </g>
+          </g>`;
+      } else {
+        // carbonara
+        noodles = `
+          <circle cx="200" cy="200" r="142" fill="#e5b94c"/>
+          <g stroke="#d49e2a" stroke-width="2">
+            <rect x="128" y="132" width="44" height="24" rx="11" transform="rotate(-22 150 144)" fill="#f8db7a"/>
+            <rect x="184" y="118" width="46" height="24" rx="11" transform="rotate(18 207 130)" fill="#f4cb5a"/>
+            <rect x="234" y="152" width="44" height="24" rx="11" transform="rotate(42 256 164)" fill="#f9e08c"/>
+            <rect x="114" y="188" width="46" height="24" rx="11" transform="rotate(34 137 200)" fill="#f2c652"/>
+            <rect x="172" y="176" width="52" height="26" rx="12" transform="rotate(-14 198 189)" fill="#fce494"/>
+            <rect x="224" y="208" width="46" height="24" rx="11" transform="rotate(-28 247 220)" fill="#f5ce62"/>
+            <rect x="148" y="232" width="46" height="24" rx="11" transform="rotate(12 171 244)" fill="#f8da76"/>
+            <rect x="188" y="228" width="44" height="22" rx="10" transform="rotate(-48 210 239)" fill="#f0c14b"/>
+          </g>`;
+        garnish = `
+          <g>
+            <g fill="#9e3e2c">
+              <rect x="158" y="158" width="16" height="10" rx="3" transform="rotate(22 158 158)"/>
+              <rect x="224" y="172" width="18" height="10" rx="3" transform="rotate(-18 224 172)"/>
+              <rect x="184" y="208" width="16" height="10" rx="3" transform="rotate(42 184 208)"/>
+              <rect x="144" y="210" width="14" height="9" rx="2.5" transform="rotate(-12 144 210)"/>
+              <rect x="234" y="228" width="14" height="9" rx="2.5" transform="rotate(16 234 228)"/>
+            </g>
+            <g fill="#261f1a">
+              <circle cx="192" cy="158" r="2.6"/><circle cx="208" cy="192" r="2.8"/><circle cx="168" cy="194" r="2.4"/>
+              <circle cx="218" cy="218" r="2.5"/><circle cx="182" cy="236" r="2.3"/><circle cx="242" cy="186" r="2.1"/>
+              <circle cx="136" cy="178" r="2.2"/><circle cx="214" cy="144" r="2.3"/>
+            </g>
+          </g>`;
+      }
+
+      return `
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${dish.subtitle}">
+          <defs>
+            <radialGradient id="plateShade-${id}" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="72%" stop-color="#f2ebe0"/>
+              <stop offset="100%" stop-color="#d8cec0"/>
+            </radialGradient>
+            <radialGradient id="bowlDepth-${id}" cx="48%" cy="46%" r="54%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.12)"/>
+              <stop offset="78%" stop-color="rgba(0,0,0,0)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.22)"/>
+            </radialGradient>
+          </defs>
+          <!-- Cream handmade stoneware plate -->
+          <circle cx="200" cy="200" r="196" fill="url(#plateShade-${id})"/>
+          <!-- Cobalt-blue hand-painted rim -->
+          <circle cx="200" cy="200" r="184" fill="none" stroke="#1a449a" stroke-width="5.5" opacity="0.92"/>
+          <circle cx="200" cy="200" r="172" fill="none" stroke="#1a449a" stroke-width="1.2" opacity="0.35"/>
+          <!-- Dish contents -->
+          <g>
+            ${noodles}
+            ${garnish}
+          </g>
+          <!-- Overhead soft rim lighting -->
+          <circle cx="200" cy="200" r="144" fill="url(#bowlDepth-${id})"/>
+          <ellipse cx="145" cy="135" rx="60" ry="26" transform="rotate(-32 145 135)" fill="#ffffff" opacity="0.14"/>
+        </svg>`;
+    }
+
+    function buildMajolicaSVG() {
+      let petals = '';
+      for (let i = 0; i < 16; i++) {
+        const a = (i * 360) / 16;
+        petals += `
+          <g transform="rotate(${a} 200 200)">
+            <path d="M200 26 C214 52, 214 78, 200 96 C186 78, 186 52, 200 26Z" fill="#1a449a"/>
+            <circle cx="200" cy="54" r="5.5" fill="#f8f2e8"/>
+            <path d="M200 104 C209 124, 209 144, 200 158 C191 144, 191 124, 200 104Z" fill="#2c5ec4" opacity="0.82"/>
+          </g>`;
+      }
+      return `
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="200" cy="200" r="196" fill="#f8f2e8" stroke="#1a449a" stroke-width="8"/>
+          <circle cx="200" cy="200" r="180" fill="none" stroke="#1a449a" stroke-width="2" stroke-dasharray="8 8"/>
+          ${petals}
+          <circle cx="200" cy="200" r="44" fill="#1a449a"/>
+          <circle cx="200" cy="200" r="24" fill="#f8f2e8"/>
+          <circle cx="200" cy="200" r="10" fill="#d8a63c"/>
+        </svg>`;
+    }
+
+    function buildIngredientCutoutSVG(kind) {
+      if (kind === 'tomato') {
+        return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="62" cy="64" r="42" fill="#d92f22"/>
+          <circle cx="48" cy="48" r="12" fill="#ff7a6b" opacity="0.45"/>
+          <path d="M62 24 C56 36, 44 38, 38 42 C48 44, 56 42, 62 34 C68 42, 76 44, 86 42 C80 38, 68 36, 62 24Z" fill="#2c6e32"/>
+        </svg>`;
+      }
+      if (kind === 'basil') {
+        return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 92 C20 42, 64 16, 98 24 C96 66, 68 98, 24 92Z" fill="#2d7a36"/>
+          <path d="M26 90 C48 68, 70 48, 94 26" stroke="#8fd175" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (kind === 'lemon') {
+        return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="46" fill="#f3c400"/>
+          <circle cx="60" cy="60" r="38" fill="#fff7d1"/>
+          <circle cx="60" cy="60" r="32" fill="#fbe048"/>
+          <path d="M60 28V92M28 60H92M37 37L83 83M83 37L37 83" stroke="#fff7d1" stroke-width="4"/>
+        </svg>`;
+      }
+      if (kind === 'garlic') {
+        return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 16 C64 38, 94 46, 96 76 C98 96, 78 104, 60 104 C42 104, 22 96, 24 76 C26 46, 56 38, 60 16Z" fill="#f5efe6"/>
+          <path d="M60 26 C52 54, 48 80, 52 102 M60 26 C68 54, 72 80, 68 102" stroke="#d5c6b2" stroke-width="2.5" fill="none"/>
+        </svg>`;
+      }
+      if (kind === 'cheese') {
+        return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 82 L64 26 L104 66 L58 100 Z" fill="#f3dca6"/>
+          <path d="M18 82 L58 100 L104 66 L104 82 L58 112 L18 94Z" fill="#d9b977"/>
+          <circle cx="58" cy="62" r="5" fill="#d9b977"/>
+          <circle cx="76" cy="54" r="3.5" fill="#d9b977"/>
+        </svg>`;
+      }
+      // peppercorn / truffle slice
+      return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 58 C28 28, 76 18, 94 48 C108 74, 80 104, 46 98 C24 94, 20 76, 24 58Z" fill="#2c231d"/>
+        <path d="M40 52 C54 44, 70 50, 76 66" stroke="#8e7762" stroke-width="2.5" fill="none" opacity="0.6"/>
+      </svg>`;
+    }
+
+    /* =========================================================================
+       14. ANIMATION ENGINE & DOM BUILD
+       ========================================================================= */
+    const dishes = CONFIG.dishes;
+    const count = dishes.length;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const root = document.documentElement;
+    const heroEl = document.getElementById('hero');
+    const heroStage = document.getElementById('hero-stage');
+    const plateRing = document.getElementById('plate-ring');
+    const majolicaEl = document.getElementById('majolica-medallion');
+    const forkEl = document.getElementById('silver-fork');
+    const heroWordEl = document.getElementById('hero-word');
+    const heroIngredientsEl = document.getElementById('hero-ingredients');
+    const heroKickerEl = document.getElementById('hero-kicker');
+    const heroHeadlineEl = document.getElementById('hero-headline');
+    const heroDescEl = document.getElementById('hero-desc');
+    const heroSpecEl = document.getElementById('hero-spec');
+    const heroPriceEl = document.getElementById('hero-price');
+    const heroCaptionEl = document.getElementById('hero-caption');
+    const heroIngListEl = document.getElementById('hero-ingredienti-list');
+    const seePlateBtn = document.getElementById('see-plate-btn');
+    const dishTabsEl = document.getElementById('dish-tabs');
+    const menuStackEl = document.getElementById('menu');
+    const plateBeltEl = document.getElementById('plate-belt');
+    const tavolaRingEl = document.getElementById('tavola-ring');
+    const themeMeta = document.getElementById('theme-color-meta');
+
+    // Insert procedural majolica medallion
+    majolicaEl.innerHTML = buildMajolicaSVG();
+
+    // 7 floating depth-of-field cutout slots positioned clear of side copy
+    const FLOAT_SLOTS = [
+      { left: '2%',  top: '18%', w: '72px',  kind: 'tomato', blur: false, depth: 24, rot: -18 },
+      { left: '16%', top: '12%', w: '58px',  kind: 'garlic', blur: false, depth: 18, rot: 12 },
+      { left: '80%', top: '14%', w: '74px',  kind: 'cheese', blur: false, depth: 22, rot: 14 },
+      { left: '92%', top: '28%', w: '66px',  kind: 'basil',  blur: false, depth: 28, rot: -26 },
+      { left: '-2%', top: '76%', w: '82px',  kind: 'tomato', blur: true,  depth: 30, rot: 22 },
+      { left: '93%', top: '74%', w: '80px',  kind: 'lemon',  blur: true,  depth: 28, rot: -16 },
+      { left: '70%', top: '82%', w: '56px',  kind: 'truffle',blur: false, depth: 18, rot: 28 }
+    ];
+
+    const floatEls = FLOAT_SLOTS.map((slot) => {
+      const div = document.createElement('div');
+      div.className = 'float-item' + (slot.blur ? ' is-blur' : '');
+      div.style.left = slot.left;
+      div.style.top = slot.top;
+      div.style.width = slot.w;
+      div.innerHTML = buildIngredientCutoutSVG(slot.kind);
+      heroIngredientsEl.appendChild(div);
+      return div;
+    });
+
+    // Build orbital hero plates
+    const plateEls = dishes.map((dish, i) => {
+      const el = document.createElement('div');
+      el.className = 'orbit-plate';
+      el.dataset.index = String(i);
+      el.innerHTML = `<div class="orbit-plate-inner">${buildPlateSVG(dish)}</div>`;
+      plateRing.appendChild(el);
+      return el;
+    });
+
+    // Build bottom dish tabs
+    const tabEls = dishes.map((dish, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dish-tab' + (i === 0 ? ' is-active' : '');
+      btn.role = 'tab';
+      btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      btn.innerHTML = `<span class="tab-num">${dish.num}</span><span>${dish.word}</span>`;
+      btn.addEventListener('click', () => {
+        pauseAutoplay();
+        goToIndex(i);
+      });
+      dishTabsEl.appendChild(btn);
+      return btn;
+    });
+
+    // Build 6 full-screen stacking menu panels
+    dishes.forEach((dish, i) => {
+      const panel = document.createElement('article');
+      panel.className = 'menu-panel';
+      panel.id = `dish-${dish.id}`;
+      panel.style.setProperty('--panel-bg', dish.palette.bg);
+      panel.style.setProperty('--panel-ink', dish.palette.ink);
+      panel.style.setProperty('--panel-word', dish.palette.word);
+      panel.style.setProperty('--panel-line', dish.palette.line);
+      panel.style.setProperty('--panel-btn-bg', dish.palette.btnBg);
+      panel.style.setProperty('--panel-btn-ink', dish.palette.btnInk);
+      panel.style.setProperty('--panel-stroke', dish.palette.ink);
+
+      panel.innerHTML = `
+        <div class="panel-watermark" aria-hidden="true">${dish.word}</div>
+        <div class="panel-visual">
+          <div class="panel-index-tag">${dish.num} / 06</div>
+          <div class="panel-plate-frame" data-panel-plate="${i}">
+            ${buildPlateSVG(dish)}
+          </div>
+        </div>
+        <div class="panel-content">
+          <div class="panel-kicker">${dish.kicker}</div>
+          <h2 class="panel-title">${dish.word}</h2>
+          <div class="panel-subtitle">${dish.subtitle}</div>
+          <p class="panel-desc">${dish.desc}</p>
+          <div class="panel-price-row">
+            <span class="panel-price">€${dish.price}</span>
+            <span class="panel-spec">${dish.spec}</span>
+          </div>
+          <div class="panel-actions">
+            <a href="#reserve" class="pill-btn panel-btn-solid">Reserve a Table</a>
+            <button type="button" class="pill-btn panel-btn-outline" data-focus-dish="${i}">Spin on Board ↑</button>
+          </div>
+        </div>
+      `;
+      menuStackEl.appendChild(panel);
+    });
+
+    // Jump back to hero and rotate board when clicking "Spin on Board"
+    menuStackEl.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-focus-dish]');
+      if (!trigger) return;
+      const idx = Number(trigger.dataset.focusDish);
+      pauseAutoplay();
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      setTimeout(() => goToIndex(idx), 250);
+    });
+
+    // Build LA SALA conveyor belt (duplicated for seamless loop)
+    [...dishes, ...dishes].forEach((dish) => {
+      const card = document.createElement('div');
+      card.className = 'belt-card';
+      card.innerHTML = `
+        <div class="belt-plate">${buildPlateSVG(dish)}</div>
+        <div class="belt-label">${dish.num} · ${dish.word}</div>
+      `;
+      plateBeltEl.appendChild(card);
+    });
+
+    // Build LA TAVOLA orbiting plates with generous clear center
+    const tavolaPlates = dishes.map((dish, i) => {
+      const el = document.createElement('div');
+      el.className = 'tavola-plate';
+      const angle = (i / count) * Math.PI * 2;
+      const r = 148; // % of plate width -> keeps center clear for VOLTA mark
+      el.style.transform = `translate(${(Math.cos(angle) * r).toFixed(1)}%, ${(Math.sin(angle) * r).toFixed(1)}%)`;
+      el.innerHTML = buildPlateSVG(dish);
+      tavolaRingEl.appendChild(el);
+      return el;
+    });
+
+    // Prepare LA SALA word-by-word lit headline
+    const litHeadlineEl = document.getElementById('lit-headline');
+    const accentWords = new Set(['bronze-cut', 'scratch', 'warm', 'loud', 'clock.']);
+    const rawWords = litHeadlineEl.textContent.trim().split(/\s+/);
+    litHeadlineEl.innerHTML = rawWords
+      .map((w) => {
+        const cls = accentWords.has(w.toLowerCase()) ? 'lit-word is-accent' : 'lit-word';
+        return `<span class="${cls}">${w}</span>`;
+      })
+      .join(' ');
+    const litWordEls = Array.from(litHeadlineEl.querySelectorAll('.lit-word'));
+
+    /* -------------------------------------------------------------------------
+       Canvas 2D Olive-Oil Pour Transition
+       ------------------------------------------------------------------------- */
+    const oilCanvas = document.getElementById('oil-canvas');
+    const oilCtx = oilCanvas.getContext('2d');
+    let oilWave = { active: false, progress: 1, color: '#e0532c', startTime: 0 };
+
+    function resizeOilCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const rect = heroEl.getBoundingClientRect();
+      oilCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      oilCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      oilCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function triggerOilPour(color) {
+      if (reducedMotion) return;
+      oilWave = {
+        active: true,
+        progress: 0,
+        color,
+        startTime: performance.now()
+      };
+    }
+
+    function drawOilPour(now) {
+      if (!oilWave.active) return;
+      const rect = heroEl.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      const elapsed = now - oilWave.startTime;
+      const duration = 920;
+      const t = Math.min(1, elapsed / duration);
+      // Ease out cubic
+      const p = 1 - Math.pow(1 - t, 3);
+
+      oilCtx.clearRect(0, 0, w, h);
+      const alpha = t < 0.65 ? 0.85 : (1 - (t - 0.65) / 0.35) * 0.85;
+      oilCtx.save();
+      oilCtx.globalAlpha = Math.max(0, alpha);
+      oilCtx.fillStyle = oilWave.color;
+
+      const yBase = p * (h + 180) - 90;
+      oilCtx.beginPath();
+      oilCtx.moveTo(0, 0);
+      oilCtx.lineTo(w, 0);
+      oilCtx.lineTo(w, yBase);
+      const steps = 28;
+      for (let i = steps; i >= 0; i--) {
+        const x = (i / steps) * w;
+        const wave = Math.sin(i * 0.55 + t * 5.2) * (36 * (1 - t * 0.5))
+                   + Math.cos(i * 0.25 - t * 3.1) * 20;
+        oilCtx.lineTo(x, yBase + wave);
+      }
+      oilCtx.closePath();
+      oilCtx.fill();
+      oilCtx.restore();
+
+      if (t >= 1) {
+        oilWave.active = false;
+        oilCtx.clearRect(0, 0, w, h);
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       Orbital Board Physics & State Machine
+       ------------------------------------------------------------------------- */
+    const stepAngle = (Math.PI * 2) / count;
+    let activeIndex = 0;
+    let currentAngle = 0;     // radians
+    let targetAngle = 0;      // snapped radians
+    let velocity = 0;
+    let isDragging = false;
+    let lastDragX = 0;
+    let lastDragTime = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    let smoothPX = 0;
+    let smoothPY = 0;
+    let burstAmt = 0;
+    let forkAngle = 0;
+    let forkVel = 0;
+
+    function normalizeIndex(i) {
+      return ((i % count) + count) % count;
+    }
+
+    function renderDisplayWord(word, animate) {
+      if (!animate || reducedMotion) {
+        heroWordEl.innerHTML = word
+          .split('')
+          .map((ch) => `<span class="letter-slot"><span class="letter">${ch}</span></span>`)
+          .join('');
+        return;
+      }
+      const oldLetters = heroWordEl.querySelectorAll('.letter');
+      oldLetters.forEach((el, idx) => {
+        el.style.transitionDelay = `${idx * 18}ms`;
+        el.classList.add('is-out');
+      });
+
+      setTimeout(() => {
+        heroWordEl.innerHTML = word
+          .split('')
+          .map((ch) => `<span class="letter-slot"><span class="letter is-enter">${ch}</span></span>`)
+          .join('');
+        requestAnimationFrame(() => {
+          heroWordEl.querySelectorAll('.letter').forEach((el, idx) => {
+            el.style.transitionDelay = `${idx * 24}ms`;
+            el.classList.remove('is-enter');
+          });
+        });
+      }, 210);
+    }
+
+    function applyDishUI(index, animate = true) {
+      const dish = dishes[index];
+      const pal = dish.palette;
+
+      // Cross-fade registered CSS @property palette
+      root.style.setProperty('--bg', pal.bg);
+      root.style.setProperty('--bg-deep', pal.bgDeep);
+      root.style.setProperty('--ink', pal.ink);
+      root.style.setProperty('--ink-soft', pal.inkSoft);
+      root.style.setProperty('--word', pal.word);
+      root.style.setProperty('--accent', pal.accent);
+      root.style.setProperty('--btn-bg', pal.btnBg);
+      root.style.setProperty('--btn-ink', pal.btnInk);
+      root.style.setProperty('--line', pal.line);
+      themeMeta.setAttribute('content', pal.bg);
+
+      if (animate) {
+        triggerOilPour(pal.oil);
+        burstAmt = 1;
+        forkVel += 18;
+      }
+
+      renderDisplayWord(dish.word, animate);
+
+      heroKickerEl.textContent = dish.kicker;
+      heroHeadlineEl.style.opacity = '0';
+      heroDescEl.style.opacity = '0';
+
+      setTimeout(() => {
+        heroHeadlineEl.textContent = dish.headline;
+        heroDescEl.textContent = dish.desc;
+        heroSpecEl.textContent = dish.spec;
+        heroPriceEl.textContent = dish.price;
+        heroCaptionEl.textContent = dish.caption;
+        seePlateBtn.setAttribute('href', `#dish-${dish.id}`);
+
+        heroIngListEl.innerHTML = dish.ingredients
+          .map(
+            (ing) => `
+            <li>
+              <span>${ing.name}</span>
+              <span class="ing-dot" style="background:${ing.color}; color:#171412;">${ing.icon}</span>
+            </li>`
+          )
+          .join('');
+
+        heroHeadlineEl.style.opacity = '1';
+        heroDescEl.style.opacity = '1';
+      }, animate && !reducedMotion ? 160 : 0);
+
+      // Update tabs
+      tabEls.forEach((btn, i) => {
+        const active = i === index;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    function goToIndex(idx) {
+      const next = normalizeIndex(idx);
+      const diff = next - activeIndex;
+      let shortest = diff;
+      if (diff > count / 2) shortest = diff - count;
+      if (diff < -count / 2) shortest = diff + count;
+      targetAngle -= shortest * stepAngle;
+      if (next !== activeIndex) {
+        activeIndex = next;
+        applyDishUI(activeIndex, true);
+      }
+    }
+
+    function stepDish(delta) {
+      pauseAutoplay();
+      targetAngle -= delta * stepAngle;
+      const next = normalizeIndex(Math.round(-targetAngle / stepAngle));
+      if (next !== activeIndex) {
+        activeIndex = next;
+        applyDishUI(activeIndex, true);
+      }
+    }
+
+    function updateBoardProjection(now) {
+      if (!isDragging) {
+        if (Math.abs(velocity) > 0.0005) {
+          currentAngle += velocity;
+          velocity *= 0.92;
+          targetAngle = Math.round(currentAngle / stepAngle) * stepAngle;
+          const hoveredIdx = normalizeIndex(Math.round(-currentAngle / stepAngle));
+          if (hoveredIdx !== activeIndex) {
+            activeIndex = hoveredIdx;
+            applyDishUI(activeIndex, true);
+          }
+        } else {
+          velocity = 0;
+          currentAngle += (targetAngle - currentAngle) * 0.11;
+        }
+      }
+
+      // 2D projection of 3D-tilted ring
+      const stageRect = heroStage.getBoundingClientRect();
+      const rx = stageRect.width * 0.34;
+      const ry = stageRect.height * 0.145;
+
+      plateEls.forEach((el, i) => {
+        const a = currentAngle + i * stepAngle + Math.PI / 2; // front plate at +PI/2
+        const x = Math.cos(a) * rx;
+        const y = Math.sin(a) * ry + stageRect.height * 0.1;
+        const depth = (Math.sin(a) + 1) * 0.5; // 0 = back, 1 = front
+        const scale = 0.48 + depth * 0.56;
+        const rotDeg = ((currentAngle + i * stepAngle) * 180) / Math.PI * 0.35;
+        const opacity = 0.48 + depth * 0.52;
+        const bright = 0.72 + depth * 0.28;
+
+        el.style.zIndex = String(Math.round(depth * 20));
+        el.style.opacity = opacity.toFixed(3);
+        el.style.filter = `brightness(${bright.toFixed(2)})`;
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${rotDeg.toFixed(1)}deg)`;
+      });
+
+      // Rotate ceramic majolica medallion subtly with board
+      const medDeg = (currentAngle * 180) / Math.PI * 0.42;
+      majolicaEl.style.transform = `rotate(${medDeg.toFixed(2)}deg)`;
+
+      // Swinging silver fork pendulum physics
+      forkVel += (-forkAngle * 0.08 - forkVel * 0.12);
+      forkAngle += forkVel;
+      forkEl.style.transform = `rotate(${(14 + forkAngle * 0.35).toFixed(2)}deg)`;
+
+      // Pointer parallax & ingredient burst
+      smoothPX += (pointerX - smoothPX) * 0.06;
+      smoothPY += (pointerY - smoothPY) * 0.06;
+      burstAmt *= 0.9;
+
+      if (!reducedMotion) {
+        floatEls.forEach((el, idx) => {
+          const slot = FLOAT_SLOTS[idx];
+          const px = -smoothPX * slot.depth;
+          const py = -smoothPY * slot.depth;
+          const burst = burstAmt * 26 * (idx % 2 === 0 ? 1 : -1);
+          const drift = Math.sin(now * 0.001 + idx * 1.4) * 7;
+          el.style.transform = `translate3d(${(px + burst).toFixed(1)}px, ${(py + drift).toFixed(1)}px, 0) rotate(${(slot.rot + burst * 0.4).toFixed(1)}deg)`;
+        });
+      }
+
+      drawOilPour(now);
+      requestAnimationFrame(updateBoardProjection);
+    }
+
+    /* =========================================================================
+       15. INTERACTION HANDLERS
+       Drag / swipe fling, keyboard navigation, autoplay, scroll choreography,
+       mobile drawer, and validated reservation form.
+       ========================================================================= */
+    let autoplayTimer = null;
+
+    function startAutoplay() {
+      if (!CONFIG.enableAutoplay || reducedMotion) return;
+      stopAutoplay();
+      autoplayTimer = setInterval(() => {
+        stepDishWithoutPausing(1);
+      }, CONFIG.autoplayIntervalMs);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    function pauseAutoplay() {
+      stopAutoplay();
+    }
+
+    function stepDishWithoutPausing(delta) {
+      targetAngle -= delta * stepAngle;
+      const next = normalizeIndex(Math.round(-targetAngle / stepAngle));
+      if (next !== activeIndex) {
+        activeIndex = next;
+        applyDishUI(activeIndex, true);
+      }
+    }
+
+    // Pointer drag & fling on board stage
+    heroStage.addEventListener('pointerdown', (e) => {
+      pauseAutoplay();
+      isDragging = true;
+      velocity = 0;
+      lastDragX = e.clientX;
+      lastDragTime = performance.now();
+      heroStage.setPointerCapture(e.pointerId);
+    });
+
+    heroStage.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastDragX;
+      const now = performance.now();
+      const dt = Math.max(8, now - lastDragTime);
+      currentAngle += dx * 0.0055;
+      velocity = (dx * 0.0055) / (dt / 16.6);
+      lastDragX = e.clientX;
+      lastDragTime = now;
+      forkVel += dx * 0.09;
+
+      const hoveredIdx = normalizeIndex(Math.round(-currentAngle / stepAngle));
+      if (hoveredIdx !== activeIndex) {
+        activeIndex = hoveredIdx;
+        applyDishUI(activeIndex, true);
+      }
+    });
+
+    function endDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      velocity = Math.max(-0.18, Math.min(0.18, velocity));
+      if (Math.abs(velocity) < 0.015) {
+        targetAngle = Math.round(currentAngle / stepAngle) * stepAngle;
+      }
+    }
+    heroStage.addEventListener('pointerup', endDrag);
+    heroStage.addEventListener('pointercancel', endDrag);
+
+    // Arrow buttons
+    document.getElementById('prev-dish').addEventListener('click', () => stepDish(-1));
+    document.getElementById('next-dish').addEventListener('click', () => stepDish(1));
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowRight') stepDish(1);
+      if (e.key === 'ArrowLeft') stepDish(-1);
+    });
+
+    // Pointer parallax tracking on hero
+    heroEl.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const rect = heroEl.getBoundingClientRect();
+      pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    });
+
+    // Sticky header state & scroll-driven effects
+    const siteHeader = document.getElementById('site-header');
+    const panelPlates = Array.from(document.querySelectorAll('[data-panel-plate]'));
+    const statsGrid = document.getElementById('stats-grid');
+    let statsAnimated = false;
+
+    function handleScroll() {
+      const sy = window.scrollY;
+      siteHeader.classList.toggle('is-scrolled', sy > 80);
+
+      if (reducedMotion) return;
+
+      // Subtle rise/rotate/shrink on stacked menu plates
+      const vh = window.innerHeight;
+      panelPlates.forEach((plate) => {
+        const rect = plate.closest('.menu-panel').getBoundingClientRect();
+        const prog = Math.max(-1, Math.min(1, rect.top / vh));
+        const rot = prog * -18;
+        const scale = 1 - Math.abs(prog) * 0.08;
+        plate.style.transform = `translate3d(0, ${(prog * 22).toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+      });
+
+      // Word-by-word highlight in LA SALA
+      const salaRect = litHeadlineEl.getBoundingClientRect();
+      const salaProg = Math.max(0, Math.min(1, (vh * 0.85 - salaRect.top) / (vh * 0.55)));
+      const litCount = Math.floor(salaProg * litWordEls.length);
+      litWordEls.forEach((el, i) => {
+        el.classList.toggle('is-lit', i <= litCount);
+      });
+
+      // Orbit LA TAVOLA table on scroll
+      const tavRect = tavolaRingEl.getBoundingClientRect();
+      const tavProg = (vh - tavRect.top) / (vh + tavRect.height);
+      const orbitDeg = tavProg * 140;
+      tavolaRingEl.style.transform = `rotate(${orbitDeg.toFixed(2)}deg)`;
+      tavolaPlates.forEach((p, idx) => {
+        const angle = (idx / count) * Math.PI * 2;
+        const r = 148;
+        p.style.transform = `translate(${(Math.cos(angle) * r).toFixed(1)}%, ${(Math.sin(angle) * r).toFixed(1)}%) rotate(${(-orbitDeg).toFixed(2)}deg)`;
+      });
+
+      // Trigger stats counter once visible
+      if (!statsAnimated && statsGrid.getBoundingClientRect().top < vh * 0.88) {
+        statsAnimated = true;
+        statsGrid.querySelectorAll('.stat-num').forEach((el) => {
+          const target = Number(el.dataset.target);
+          const suffix = el.dataset.suffix || '';
+          const start = performance.now();
+          const dur = 1200;
+          function tick(now) {
+            const t = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = `${Math.round(target * eased)}${suffix}`;
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', resizeOilCanvas);
+
+    // Mobile drawer toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    function setDrawer(open) {
+      mobileToggle.classList.toggle('is-open', open);
+      mobileDrawer.classList.toggle('is-open', open);
+      mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+    mobileToggle.addEventListener('click', () => {
+      setDrawer(!mobileDrawer.classList.contains('is-open'));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => setDrawer(false));
+    });
+
+    // Reservation form validation & confirmation ticket
+    const reserveForm = document.getElementById('reserve-form');
+    const reserveError = document.getElementById('reserve-error');
+    const reserveSuccess = document.getElementById('reserve-success');
+    const ticketBox = document.getElementById('ticket-box');
+    const resDate = document.getElementById('res-date');
+
+    // Default date to tomorrow
+    const tomorrow = new Date(Date.now() + 86400000);
+    resDate.value = tomorrow.toISOString().split('T')[0];
+
+    reserveForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('res-name').value.trim();
+      const email = document.getElementById('res-email').value.trim();
+      const date = resDate.value;
+      const time = document.getElementById('res-time').value;
+      const guests = document.getElementById('res-guests').value;
+      const seating = document.getElementById('res-seating').value;
+
+      if (!name || !email.includes('@') || !date) {
+        reserveError.classList.add('is-visible');
+        return;
+      }
+
+      reserveError.classList.remove('is-visible');
+      const code = `VLT-${Math.floor(1000 + Math.random() * 9000)}`;
+      ticketBox.innerHTML = `
+        <strong>Confirmation:</strong> ${code}<br/>
+        <strong>Guest:</strong> ${name} (${guests})<br/>
+        <strong>When:</strong> ${date} at ${time}<br/>
+        <strong>Seating:</strong> ${seating}<br/>
+        <strong>Kitchen Note:</strong> Fresh ${dishes[activeIndex].word} awaits you.
+      `;
+      reserveForm.style.display = 'none';
+      reserveSuccess.classList.add('is-visible');
+    });
+
+    document.getElementById('reserve-reset').addEventListener('click', () => {
+      reserveSuccess.classList.remove('is-visible');
+      reserveForm.style.display = 'grid';
+    });
+
+    // Footer year
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // Boot sequence
+    resizeOilCanvas();
+    applyDishUI(0, false);
+    handleScroll();
+    requestAnimationFrame(updateBoardProjection);
+    startAutoplay();
+  </script>
+</body>
+</html>
