@@ -892,6 +892,7 @@ var TECH_LINKS = [
       { name: 'Sonabyte', url: 'https://sonabyte.beyondlimitsbexl.workers.dev/', desc: 'Sonabyte web project hosted on Cloudflare Workers.' },
       { name: 'Epino AI', url: 'https://epino-ai.vercel.app/', desc: 'Epino AI web application.' },
       { name: 'Epino Solution', url: 'https://epino-solution.me/', desc: 'Epino Solution official website.' },
+      { name: 'Epino Solution Admin', url: 'https://epino-solution.me/admin', desc: 'Admin portal for Epino Solution (click to open & copy password).', password: 'EPINO-Admin-2026' },
       { name: 'Fire Detection', url: 'https://fire-detection-two.vercel.app/', desc: 'Fire detection system web project.' }
     ]
   },

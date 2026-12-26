@@ -1,6 +1,6 @@
-const CACHE_NAME = 'ece-career-hub-v1.0.3';
-const STATIC_CACHE = 'ece-static-v4';
-const DYNAMIC_CACHE = 'ece-dynamic-v4';
+const CACHE_NAME = 'ece-career-hub-v1.0.4';
+const STATIC_CACHE = 'ece-static-v5';
+const DYNAMIC_CACHE = 'ece-dynamic-v5';
 
 const STATIC_ASSETS = [
   '/',

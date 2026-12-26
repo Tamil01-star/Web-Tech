@@ -689,12 +689,13 @@ const App = {
                 <div class="link-desc">${link.desc}</div>
               </div>
             ` : `
-              <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="link-card ripple-container">
+              <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="link-card ripple-container"${link.password ? ` data-copy-password="${link.password.replace(/"/g, '&quot;')}"` : ''}>
                 <div class="link-header">
                   <span class="link-name">${link.name}</span>
                   <span class="link-arrow">→</span>
                 </div>
                 <div class="link-desc">${link.desc}</div>
+                ${link.password ? `<div class="link-password" style="margin-top:6px;font-size:0.8rem;font-family:monospace;color:var(--accent-primary);">🔑 Password: ${link.password} (auto-copies on click)</div>` : ''}
                 <div class="link-url">${link.url}</div>
               </a>
             `}
@@ -702,6 +703,17 @@ const App = {
         </div>
       </div>
     `).join('<div class="divider" style="margin:16px 0 24px;"></div>');
+
+    container.querySelectorAll('.link-card[data-copy-password]').forEach(el => {
+      el.addEventListener('click', () => {
+        const pwd = el.getAttribute('data-copy-password');
+        if (pwd && navigator.clipboard) {
+          navigator.clipboard.writeText(pwd).then(() => {
+            if (typeof UI !== 'undefined') UI.showToast('Password copied to clipboard!', 'success');
+          }).catch(() => {});
+        }
+      });
+    });
 
     container.querySelectorAll('.link-card').forEach(el => UI.addRipple(el));
   },
