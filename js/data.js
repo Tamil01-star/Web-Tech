@@ -824,7 +824,9 @@ var TECH_LINKS = [
       { name: 'Groq API Console', url: 'https://console.groq.com/home', desc: 'Fast AI inference API generation site.' },
       { name: 'Promptly AI Prompt Enhancer', url: 'https://chromewebstore.google.com/detail/promptly-%E2%80%93-ai-prompt-enha/jjfoaldlbbcfgkhbfmadjjelphbgmngg', desc: 'Chrome extension to enhance and manage AI prompts.' },
       { name: 'Manus: Hands On AI', url: 'https://share.google/uO24hVkHWOU38iImO', desc: 'Interactive AI hands-on environment.' },
-      { name: 'Tickbig', url: 'https://tickbig.com/', desc: 'Professional networking and job board platform.' }
+      { name: 'Tickbig', url: 'https://tickbig.com/', desc: 'Professional networking and job board platform.' },
+      { name: 'Ollama (Llama 3.2)', url: 'https://ollama.com/library/llama3.2', desc: 'Run open-source large language models like Llama 3.2 locally.' },
+      { name: 'Emergent AI', url: 'https://app.emergent.sh/projects', desc: 'AI-powered full-stack web application and project builder.' }
     ]
   },
   {
@@ -946,7 +948,15 @@ var TECH_LINKS = [
       { name: 'Napkin AI', url: 'https://www.napkin.ai/', desc: 'Tool for generating workflows, diagrams, and visual notes.' },
       { name: 'Supabase', url: 'https://supabase.com/', desc: 'Open-source Firebase alternative for database and authentication.' },
       { name: 'Tasteskill', url: 'https://www.tasteskill.dev/', desc: 'Frontend looks web.' },
-      { name: 'PDF Editor', url: 'https://www.sejda.com/pdf-editor', desc: 'Online PDF editor to edit, merge, split, and convert PDF files.' }
+      { name: 'PDF Editor', url: 'https://www.sejda.com/pdf-editor', desc: 'Online PDF editor to edit, merge, split, and convert PDF files.' },
+      { name: 'Spaceship', url: 'https://www.spaceship.com/domains/gtld/web/', desc: 'Modern domain registration and web hosting platform.' },
+      { name: 'Hostinger', url: 'https://www.hostinger.com/in/domain-name-results?domain=epinosolution.in&from=homepage', desc: 'Web hosting and domain name registration services.' },
+      { name: 'GoDaddy', url: 'https://www.godaddy.com/en-in/domainsearch/find?isc=GOINDIA&domainToCheck=epinosolution.in&tmskey=in_viral_offer', desc: 'Domain name registrar and web hosting platform.' },
+      { name: 'DigitalOcean', url: 'https://www.digitalocean.com/', desc: 'Cloud infrastructure, droplets, and hosting for developers.' },
+      { name: 'AWS', url: 'https://signup.aws.com/starter#/paymentinformation', desc: 'Amazon Web Services cloud computing and infrastructure platform.' },
+      { name: 'Docker', url: 'https://www.docker.com/', desc: 'Containerization platform to build, share, and run applications.' },
+      { name: 'MySQL', url: 'https://www.mysql.com/downloads/', desc: 'Open-source relational database management system.' },
+      { name: 'Cashfree Payments', url: 'https://www.cashfree.com/', desc: 'Payment gateway and API banking platform for businesses.' }
     ]
   },
   {
@@ -956,7 +966,13 @@ var TECH_LINKS = [
       { name: 'UI Prompt Library', url: 'https://uipromptlibrary.com/', desc: 'UI prompts for dashboards, landing pages, mobile apps, components.' },
       { name: 'iToolVerse UI Prompts', url: 'https://www.itoolverse.com/generator/ui-prompts', desc: '100+ UI prompts with categories like Hero, Login, Pricing, Dashboard, FAQ.' },
       { name: 'Prompt Library', url: 'https://getpromptlibrary.com/', desc: 'Copy-ready prompts for ChatGPT, Gemini and Claude.' },
-      { name: 'Open Prompt Library', url: 'https://openpromptlibrary.com/', desc: 'Coding, writing, SEO, studying, analysis and research prompts.' }
+      { name: 'Open Prompt Library', url: 'https://openpromptlibrary.com/', desc: 'Coding, writing, SEO, studying, analysis and research prompts.' },
+      { name: 'BrandMotion', url: 'https://brandmotion.dev/#collection', desc: 'UI motion components, animations, and design collection.' },
+      { name: 'ThemeWagon', url: 'https://themewagon.com/', desc: 'Free and premium responsive HTML5, Bootstrap, and React templates.' },
+      { name: 'TemplateMo', url: 'https://templatemo.com/page/1', desc: 'Free HTML5 and CSS website templates for web projects.' },
+      { name: 'Framer', url: 'https://www.framer.com/', desc: 'Interactive web design, prototyping, and no-code website builder.' },
+      { name: 'Spline', url: 'https://spline.design/', desc: '3D design tool for creating interactive web 3D experiences.' },
+      { name: 'Webflow', url: 'https://webflow.com/', desc: 'Visual web development platform for responsive websites.' }
     ]
   }
 ];
