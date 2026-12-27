@@ -961,7 +961,8 @@ var TECH_LINKS = [
       { name: 'AWS', url: 'https://signup.aws.com/starter#/paymentinformation', desc: 'Amazon Web Services cloud computing and infrastructure platform.' },
       { name: 'Docker', url: 'https://www.docker.com/', desc: 'Containerization platform to build, share, and run applications.' },
       { name: 'MySQL', url: 'https://www.mysql.com/downloads/', desc: 'Open-source relational database management system.' },
-      { name: 'Cashfree Payments', url: 'https://www.cashfree.com/', desc: 'Payment gateway and API banking platform for businesses.' }
+      { name: 'Cashfree Payments', url: 'https://www.cashfree.com/', desc: 'Payment gateway and API banking platform for businesses.' },
+      { name: 'Muse AI', url: 'https://muse.ai/', desc: 'AI-powered video hosting, indexing, and contextual search platform.' }
     ]
   },
   {
