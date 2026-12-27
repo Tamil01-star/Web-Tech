@@ -962,7 +962,9 @@ var TECH_LINKS = [
       { name: 'Docker', url: 'https://www.docker.com/', desc: 'Containerization platform to build, share, and run applications.' },
       { name: 'MySQL', url: 'https://www.mysql.com/downloads/', desc: 'Open-source relational database management system.' },
       { name: 'Cashfree Payments', url: 'https://www.cashfree.com/', desc: 'Payment gateway and API banking platform for businesses.' },
-      { name: 'Muse AI', url: 'https://muse.ai/', desc: 'AI-powered video hosting, indexing, and contextual search platform.' }
+      { name: 'Muse AI', url: 'https://muse.ai/', desc: 'AI-powered video hosting, indexing, and contextual search platform.' },
+      { name: 'ComfyUI', url: 'https://comfy.org/', desc: 'Node-based modular AI image and video generation workflow interface.' },
+      { name: 'PyTorch', url: 'https://pytorch.org/', desc: 'Open-source machine learning and deep learning framework.' }
     ]
   },
   {
