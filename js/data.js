@@ -987,7 +987,7 @@ var TECH_LINKS = [
     category: 'UI Design',
     links: [
       { name: 'Juice Scroll', url: 'https://juice-scroll--3huaj74c.preview.emergentagent.com/', desc: 'Interactive scroll-based juice website UI design.' },
-      { name: 'Website Design (Vercel)', url: 'https://website-five-sigma-88.vercel.app/', desc: 'Modern web UI design showcase.' },
+      { name: 'Sri Sai Revathi Mess', url: './design/sri-sai-revathi-mess.html', desc: 'Sri Sai Revathi Mess Grand Dine — Salem | Premium Non-Veg Family Restaurant UI design.' },
       { name: 'Juicy Salem', url: 'https://juicy-salem.vercel.app/', desc: 'Juicy Salem beverage & cafe UI design.' },
       { name: 'Salem vs Biriyani', url: 'https://salem-vs-biriyani.vercel.app/', desc: 'Salem vs Biriyani food website UI design.' },
       { name: 'Mr. Cafewala — Cafe Design', url: './design/cafe.html', desc: 'All-Day Chai & World Kitchen UI design.' },
