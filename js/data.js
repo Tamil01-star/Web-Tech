@@ -998,7 +998,8 @@ var TECH_LINKS = [
       { name: 'Volta — Junk Food Design', url: './design/junk-food-design.html', desc: 'Volta Handmade Pasta & fast-food style UI design.' },
       { name: 'Volta — New Design', url: './design/new-design.html', desc: 'Volta Handmade Pasta House alternate UI design.' },
       { name: 'Volta — Restaurant Design', url: './design/restaurant-design.html', desc: 'Volta Handmade Italian Pasta House UI design.' },
-      { name: 'Nosh Pizzeria', url: './design/nosh-pizzeria.html', desc: 'Wood-Fired Pizza & Italian Kitchen (Trichy) UI design.' }
+      { name: 'Nosh Pizzeria', url: './design/nosh-pizzeria.html', desc: 'Wood-Fired Pizza & Italian Kitchen (Trichy) UI design.' },
+      { name: 'BeCafe Salem', url: './design/becafe-salem.html', desc: 'BeCafe Salem — Good Food. Great Coffee. Better Moments. UI design.' }
     ]
   }
 ];
