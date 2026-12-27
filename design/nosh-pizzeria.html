@@ -1,0 +1,823 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="https://nosh-pizzeria.vercel.app/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOSH PIZZERIA — Wood-Fired Pizza &amp; Italian Kitchen | Trichy</title>
+  <meta name="description" content="Discover wood-fired pizzas, Trichy's iconic 1-meter pizza, golden garlic bread, creamy pasta, smash burgers, desserts and shakes at Nosh Pizzeria, Karur Bypass Rd, Tiruchirappalli." />
+  <meta name="theme-color" content="#0D0C0B" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230D0C0B' stroke='%23E6A23C' stroke-width='2'/%3E%3Cpath d='M16 40a16 16 0 0 1 32 0z' fill='%23C83226'/%3E%3Cpath d='M23 40c0-8 9-13 9-13s9 5 9 13z' fill='%230D0C0B'/%3E%3Cpath d='M32 28c3 4 5 7 3 10-1 2-5 2-6 0-2-3 0-6 3-10z' fill='%23F2C166'/%3E%3Ctext x='32' y='52' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='9' fill='%23F6F1E7' letter-spacing='1'%3ENOSH%3C/text%3E%3C/svg%3E" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient grain texture -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       NAVIGATION BAR
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+<base href="https://nosh-pizzeria.vercel.app/">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-lockup" aria-label="Nosh Pizzeria Home">
+        <span class="brand-crest" aria-hidden="true">
+          <!-- Custom SVG emblem inspired by Nosh Pizzeria's wood-fired brick oven badge -->
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30.5" fill="#100F0D" stroke="rgba(230,162,60,0.45)" stroke-width="1.5" />
+            <!-- Brick arch -->
+            <path d="M12 42C12 29.85 20.95 20 32 20C43.05 20 52 29.85 52 42H46.5C46.5 33.4 40 26.5 32 26.5C24 26.5 17.5 33.4 17.5 42H12Z" fill="#C83226" />
+            <path d="M14.5 42C14.5 31.3 22.3 22.5 32 22.5C41.7 22.5 49.5 31.3 49.5 42" stroke="#0D0C0B" stroke-width="1" stroke-dasharray="4 3" opacity="0.65" />
+            <line x1="12" y1="36" x2="19" y2="36" stroke="#0D0C0B" stroke-width="1.1" />
+            <line x1="45" y1="36" x2="52" y2="36" stroke="#0D0C0B" stroke-width="1.1" />
+            <line x1="20" y1="25" x2="23.5" y2="29.5" stroke="#0D0C0B" stroke-width="1.1" />
+            <line x1="44" y1="25" x2="40.5" y2="29.5" stroke="#0D0C0B" stroke-width="1.1" />
+            <line x1="32" y1="20" x2="32" y2="26.5" stroke="#0D0C0B" stroke-width="1.1" />
+            <!-- Flame inside oven -->
+            <path d="M32 29C35.2 33.2 38.2 36.2 37.2 40C36.6 42.2 34.4 43 32 43C29.6 43 27.4 42.2 26.8 40C25.8 36.2 28.8 33.2 32 29Z" fill="#E68A2E" />
+            <path d="M32 33.6C33.8 36.2 35 37.8 34.4 40C34 41.2 33.1 41.8 32 41.8C30.9 41.8 30 41.2 29.6 40C29 37.8 30.2 36.2 32 33.6Z" fill="#F7D87C" />
+            <!-- Hearth base -->
+            <path d="M12 42H52V44.5C52 45 51.5 45.5 51 45.5H13C12.5 45.5 12 45 12 44.5V42Z" fill="#C83226" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-nosh">NOSH</span>
+          <span class="brand-pizzeria">PIZZERIA</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/919994126844?text=Hi%20Nosh%20Pizzeria%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-accent">
+          Order Now
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobileBackdrop"></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-label="Mobile menu">
+      <div class="mobile-drawer-top">
+        <span class="brand-text">
+          <span class="brand-nosh">NOSH</span>
+          <span class="brand-pizzeria">PIZZERIA</span>
+        </span>
+        <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">&times;</button>
+      </div>
+      <nav class="mobile-nav">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#menu" class="mobile-nav-link">Menu</a>
+        <a href="#featured" class="mobile-nav-link">Featured</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#gallery" class="mobile-nav-link">Gallery</a>
+        <a href="#reviews" class="mobile-nav-link">Reviews</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="https://wa.me/919994126844?text=Hi%20Nosh%20Pizzeria%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+          Order on WhatsApp
+        </a>
+        <a href="tel:+919994126844" class="btn btn-outline btn-block">
+          Call +91 99941 26844
+        </a>
+        <p class="mobile-hours">Open Daily &middot; 12:00 PM &ndash; 12:00 AM</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- =========================================================
+         SECTION 1: HERO SECTION
+         ========================================================= -->
+    <section class="hero" id="home">
+      <div class="hero-media" id="heroMedia">
+        <img src="assets/hero-pizza.jpg" alt="Freshly baked wood-fired pizza with blistered crust, melted mozzarella, rich tomato sauce and fresh basil at Nosh Pizzeria" class="hero-img" fetchpriority="high" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow hero-anim" style="--delay: 0.08s">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>ITALIANO WOOD-FIRED PIZZA &middot; TRICHY</span>
+        </div>
+
+        <h1 class="hero-title hero-anim" style="--delay: 0.2s">
+          <span>GOOD FOOD.</span>
+          <span>GREAT MOOD.</span>
+          <span class="hero-title-accent"><em>UNFORGETTABLE</em> PIZZA.</span>
+        </h1>
+
+        <p class="hero-subtitle hero-anim" style="--delay: 0.34s">
+          Discover the joy of freshly prepared pizzas and delicious favourites at Nosh Pizzeria.
+        </p>
+
+        <div class="hero-cta-row hero-anim" style="--delay: 0.46s">
+          <a href="#menu" class="btn btn-primary">
+            Explore Our Menu
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost">
+            Find Us
+          </a>
+        </div>
+
+        <div class="hero-meta hero-anim" style="--delay: 0.58s">
+          <a href="#reviews" class="hero-rating-chip" aria-label="Rated 4.7 out of 5 from 160 Google reviews">
+            <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <strong>4.7</strong>
+            <span class="meta-divider"></span>
+            <span>160 Google Reviews</span>
+          </a>
+          <div class="hero-status-chip" id="openStatusChip">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="openStatusText">Daily &middot; 12 PM &ndash; 12 AM</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#menu" class="scroll-cue" aria-label="Scroll to Signature Menu">
+        <span class="scroll-line"></span>
+        <span class="scroll-label">SCROLL</span>
+      </a>
+    </section>
+
+    <!-- Subtle editorial marquee band -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>WOOD-FIRED PIZZA</span><i>&bull;</i>
+        <span>TRICHY&rsquo;S 1-METER PIZZA</span><i>&bull;</i>
+        <span>FRESHLY BAKED DAILY</span><i>&bull;</i>
+        <span>GARLIC BREAD</span><i>&bull;</i>
+        <span>CREAMY PASTA</span><i>&bull;</i>
+        <span>SMASH BURGERS</span><i>&bull;</i>
+        <span>THICK SHAKES &amp; MOJITOS</span><i>&bull;</i>
+        <span>WOOD-FIRED PIZZA</span><i>&bull;</i>
+        <span>TRICHY&rsquo;S 1-METER PIZZA</span><i>&bull;</i>
+        <span>FRESHLY BAKED DAILY</span><i>&bull;</i>
+        <span>GARLIC BREAD</span><i>&bull;</i>
+        <span>CREAMY PASTA</span><i>&bull;</i>
+        <span>SMASH BURGERS</span><i>&bull;</i>
+        <span>THICK SHAKES &amp; MOJITOS</span><i>&bull;</i>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 2: SIGNATURE MENU
+         ========================================================= -->
+    <section class="section section-menu" id="menu">
+      <div class="container">
+        <div class="section-header split-header reveal">
+          <div>
+            <p class="section-eyebrow">SIGNATURE MENU</p>
+            <h2 class="section-title">CRAVINGS? <span class="text-gold">WE&rsquo;VE GOT YOU.</span></h2>
+          </div>
+          <p class="section-lead">
+            From stone-baked wood-fired crusts to crispy smash burgers, every plate leaves our kitchen hot, generous and built to share.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <!-- 1. Pizzas -->
+          <article class="menu-card menu-card-wide reveal" data-category="pizzas">
+            <div class="menu-card-media">
+              <img src="assets/cat-pizzas.jpg" alt="Freshly baked wood-fired artisan pizza with bubbling mozzarella and basil" loading="lazy" />
+              <div class="menu-card-scrim"></div>
+            </div>
+            <div class="menu-card-body">
+              <span class="menu-card-index">01</span>
+              <h3 class="menu-card-title">Pizzas</h3>
+              <p class="menu-card-desc">Hand-stretched dough blistered in our brick wood-fired oven with rich tomato sauce and melted cheese.</p>
+              <button class="explore-btn" type="button" data-open-menu="pizzas">
+                <span>Explore</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. Garlic Bread -->
+          <article class="menu-card reveal" data-category="garlic-bread">
+            <div class="menu-card-media">
+              <img src="assets/cat-garlic-bread.jpg" alt="Golden oven-baked cheese garlic bread with herbs" loading="lazy" />
+              <div class="menu-card-scrim"></div>
+            </div>
+            <div class="menu-card-body">
+              <span class="menu-card-index">02</span>
+              <h3 class="menu-card-title">Garlic Bread</h3>
+              <p class="menu-card-desc">Warm, crusty slices brushed with roasted garlic butter, fresh herbs and bubbling mozzarella.</p>
+              <button class="explore-btn" type="button" data-open-menu="garlic-bread">
+                <span>Explore</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Pasta -->
+          <article class="menu-card reveal" data-category="pasta">
+            <div class="menu-card-media">
+              <img src="assets/cat-pasta.jpg" alt="Creamy tomato pink sauce penne pasta with parmesan" loading="lazy" />
+              <div class="menu-card-scrim"></div>
+            </div>
+            <div class="menu-card-body">
+              <span class="menu-card-index">03</span>
+              <h3 class="menu-card-title">Pasta</h3>
+              <p class="menu-card-desc">Comforting Italian bowls tossed in slow-simmered tomato, creamy white and rich pink sauces.</p>
+              <button class="explore-btn" type="button" data-open-menu="pasta">
+                <span>Explore</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. Burgers -->
+          <article class="menu-card reveal" data-category="burgers">
+            <div class="menu-card-media">
+              <img src="assets/cat-burgers.jpg" alt="Crispy stacked gourmet burger with melted cheese" style="object-position: center 72%;" loading="lazy" />
+              <div class="menu-card-scrim"></div>
+            </div>
+            <div class="menu-card-body">
+              <span class="menu-card-index">04</span>
+              <h3 class="menu-card-title">Burgers</h3>
+              <p class="menu-card-desc">Stacked smash burgers and crispy fillets tucked into warm toasted buns with bold sauces.</p>
+              <button class="explore-btn" type="button" data-open-menu="burgers">
+                <span>Explore</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 5. Sides -->
+          <article class="menu-card reveal" data-category="sides">
+            <div class="menu-card-media">
+              <img src="assets/cat-sides.jpg" alt="Crispy glazed wings and seasoned fries with garlic dip" loading="lazy" />
+              <div class="menu-card-scrim"></div>
+            </div>
+            <div class="menu-card-body">
+              <span class="menu-card-index">05</span>
+              <h3 class="menu-card-title">Sides</h3>
+              <p class="menu-card-desc">Crispy wings, golden fries, loaded starters and shareable bites made for the table.</p>
+              <button class="explore-btn" type="button" data-open-menu="sides">
+                <span>Explore</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 6. Desserts -->
+          <article class="menu-card reveal" data-category="desserts">
+            <div class="menu-card-media">
+              <img src="assets/cat-desserts.jpg" alt="Warm dark chocolate molten lava cake with vanilla bean ice cream" loading="lazy" />
+              <div class="menu-card-scrim"></div>
+            </div>
+            <div class="menu-card-body">
+              <span class="menu-card-index">06</span>
+              <h3 class="menu-card-title">Desserts</h3>
+              <p class="menu-card-desc">Warm molten chocolate indulgence and velvety scoops to close the evening on a sweet note.</p>
+              <button class="explore-btn" type="button" data-open-menu="desserts">
+                <span>Explore</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 7. Beverages -->
+          <article class="menu-card reveal" data-category="beverages">
+            <div class="menu-card-media">
+              <img src="assets/cat-beverages.jpg" alt="Double chocolate thick smoothie and sparkling passion fruit mojito" loading="lazy" />
+              <div class="menu-card-scrim"></div>
+            </div>
+            <div class="menu-card-body">
+              <span class="menu-card-index">07</span>
+              <h3 class="menu-card-title">Beverages</h3>
+              <p class="menu-card-desc">Thick chocolate smoothies, chilled shakes and crisp mint mojitos mixed to order.</p>
+              <button class="explore-btn" type="button" data-open-menu="beverages">
+                <span>Explore</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: FEATURED FOOD (Editorial Asymmetric Layout)
+         ========================================================= -->
+    <section class="section section-featured" id="featured">
+      <div class="container">
+        <div class="section-header center-header reveal">
+          <p class="section-eyebrow">STRAIGHT FROM THE OVEN</p>
+          <h2 class="section-title">MADE TO MAKE YOU <span class="italic-accent">HUNGRY.</span></h2>
+          <p class="section-lead">
+            Blistered edges, molten cheese pulls, golden garlic butter and seared smash patties &mdash; crafted fresh to every order.
+          </p>
+        </div>
+
+        <div class="editorial-showcase">
+          <!-- Tall left hero feature -->
+          <figure class="editorial-item ed-tall reveal">
+            <img src="assets/featured-cheese-pull.jpg" alt="Hot wood-fired pizza slice lifted with stretching melted mozzarella" loading="lazy" />
+            <figcaption class="editorial-caption">
+              <span class="ed-tag">THE CHEESE PULL</span>
+              <span class="ed-note">Freshly baked &amp; piping hot</span>
+            </figcaption>
+          </figure>
+
+          <!-- Wide top right -->
+          <figure class="editorial-item ed-wide reveal">
+            <img src="assets/gallery-meter-pizza.jpg" alt="Loaded wood-fired pizzas and golden potato wedges served on wooden boards" loading="lazy" />
+            <figcaption class="editorial-caption">
+              <span class="ed-tag">WOOD-FIRED SPREAD</span>
+              <span class="ed-note">Loaded &amp; built for the table</span>
+            </figcaption>
+          </figure>
+
+          <!-- Small mid right 1 -->
+          <figure class="editorial-item ed-small reveal">
+            <img src="assets/featured-crust-detail.jpg" alt="Close-up macro of leopard-spotted blistered wood-fired pizza crust" loading="lazy" />
+            <figcaption class="editorial-caption">
+              <span class="ed-tag">BLISTERED CRUST</span>
+              <span class="ed-note">Charred perfection</span>
+            </figcaption>
+          </figure>
+
+          <!-- Small mid right 2 -->
+          <figure class="editorial-item ed-small reveal">
+            <img src="assets/cat-garlic-bread.jpg" alt="Golden toasted cheese garlic bread with herbs" loading="lazy" />
+            <figcaption class="editorial-caption">
+              <span class="ed-tag">GOLDEN GARLIC BREAD</span>
+              <span class="ed-note">Herb butter &amp; melted cheese</span>
+            </figcaption>
+          </figure>
+
+          <!-- Bottom balanced pair -->
+          <figure class="editorial-item ed-half reveal">
+            <img src="assets/cat-pasta.jpg" alt="Creamy tomato pink sauce pasta bowl" loading="lazy" />
+            <figcaption class="editorial-caption">
+              <span class="ed-tag">SAUCY PASTA</span>
+              <span class="ed-note">Rich &amp; velvety</span>
+            </figcaption>
+          </figure>
+
+          <figure class="editorial-item ed-half reveal">
+            <img src="assets/cat-burgers.jpg" alt="Crispy gourmet burger with melted cheese against a dark studio background" style="object-position: center 74%;" loading="lazy" />
+            <figcaption class="editorial-caption">
+              <span class="ed-tag">SIGNATURE BURGERS</span>
+              <span class="ed-note">Crispy crunch, stacked high</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: ABOUT NOSH (Split-screen layout)
+         ========================================================= -->
+    <section class="section section-about" id="about">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="about-img-frame">
+            <img src="assets/about-oven.jpg" alt="Traditional arched red brick wood-fired pizza oven glowing with flames as a fresh pizza waits on a wooden peel" loading="lazy" />
+          </div>
+          <div class="about-badge">
+            <span class="badge-num">4.7</span>
+            <span class="badge-label">Google<br/>Rating</span>
+          </div>
+        </div>
+
+        <div class="about-copy reveal">
+          <p class="section-eyebrow">ABOUT NOSH PIZZERIA</p>
+          <h2 class="section-title">MORE THAN JUST A <span class="text-red">PIZZA PLACE.</span></h2>
+
+          <p class="about-lead">
+            <em>&ldquo;Where every slice tells a story.&rdquo;</em>
+          </p>
+
+          <p class="about-text">
+            Tucked along Karur Bypass Road in Tiruchirappalli, Nosh Pizzeria brings together the warmth of a brick wood-fired oven and the relaxed energy of a modern neighbourhood hangout. Every pizza is prepared fresh to order &mdash; from crisp, thin crusts to loaded sharing boards that bring friends and families around the same table.
+          </p>
+
+          <p class="about-text">
+            Known locally for our wide selection of wood-fired pizzas and Trichy&rsquo;s iconic 1-meter pizza, our kitchen also turns out golden garlic bread, hearty pastas, smash burgers, crispy wings, lava cakes and thick chocolate shakes &mdash; comfort food made with care, served with warmth.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-item">
+              <span class="stat-value">160+</span>
+              <span class="stat-label">Google Reviews</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">1-Meter</span>
+              <span class="stat-label">Signature Pizza</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">12&ndash;12</span>
+              <span class="stat-label">Open Daily (PM&ndash;AM)</span>
+            </div>
+          </div>
+
+          <div class="about-cta">
+            <a href="#menu" class="btn btn-primary">Explore the Menu</a>
+            <a href="https://www.instagram.com/nosh.pizzeria/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              @nosh.pizzeria
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: FOOD GALLERY (Instagram-inspired masonry grid)
+         ========================================================= -->
+    <section class="section section-gallery" id="gallery">
+      <div class="container">
+        <div class="section-header split-header reveal">
+          <div>
+            <p class="section-eyebrow">FOOD GALLERY</p>
+            <h2 class="section-title">A FEAST FOR <span class="text-gold">YOUR EYES.</span></h2>
+          </div>
+          <a href="https://www.instagram.com/nosh.pizzeria/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-ig">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            Follow Our Cravings
+          </a>
+        </div>
+
+        <div class="masonry-grid" id="masonryGrid">
+          <button type="button" class="masonry-item m-tall reveal" data-lightbox-src="assets/featured-cheese-pull.jpg" data-lightbox-caption="Fresh from the stone deck &mdash; molten mozzarella cheese pull.">
+            <img src="assets/featured-cheese-pull.jpg" alt="Close-up pizza cheese pull" loading="lazy" />
+            <span class="masonry-overlay"><span>View Photo</span></span>
+          </button>
+
+          <button type="button" class="masonry-item m-std reveal" data-lightbox-src="assets/gallery-dough-prep.jpg" data-lightbox-caption="Blistered wood-fired crust bubbling right inside the stone oven.">
+            <img src="assets/gallery-dough-prep.jpg" alt="Wood-fired pizza crust blistering inside a hot oven" loading="lazy" />
+            <span class="masonry-overlay"><span>View Photo</span></span>
+          </button>
+
+          <button type="button" class="masonry-item m-std reveal" data-lightbox-src="assets/cat-desserts.jpg" data-lightbox-caption="Warm dark chocolate lava cake with creamy vanilla bean ice cream.">
+            <img src="assets/cat-desserts.jpg" alt="Molten chocolate lava cake with ice cream" loading="lazy" />
+            <span class="masonry-overlay"><span>View Photo</span></span>
+          </button>
+
+          <button type="button" class="masonry-item m-wide reveal" data-lightbox-src="assets/gallery-meter-pizza.jpg" data-lightbox-caption="Loaded wood-fired pizzas &amp; golden wedges — made for sharing.">
+            <img src="assets/gallery-meter-pizza.jpg" alt="Loaded wood-fired pizzas and wedges on wooden boards" loading="lazy" />
+            <span class="masonry-overlay"><span>View Photo</span></span>
+          </button>
+
+          <button type="button" class="masonry-item m-std reveal" data-lightbox-src="assets/gallery-ambience.jpg" data-lightbox-caption="Behind the pass — thin-crust wood-fired pizzas pulled fresh on the peel.">
+            <img src="assets/gallery-ambience.jpg" alt="Chef plating freshly baked wood-fired pizzas on a peel" loading="lazy" />
+            <span class="masonry-overlay"><span>View Photo</span></span>
+          </button>
+
+          <button type="button" class="masonry-item m-std reveal" data-lightbox-src="assets/cat-sides.jpg" data-lightbox-caption="Crispy glazed wings, golden seasoned fries and garlic dip.">
+            <img src="assets/cat-sides.jpg" alt="Glazed hot chicken wings and fries" loading="lazy" />
+            <span class="masonry-overlay"><span>View Photo</span></span>
+          </button>
+
+          <button type="button" class="masonry-item m-std reveal" data-lightbox-src="assets/cat-beverages.jpg" data-lightbox-caption="Double-chocolate thick smoothie paired with a chilled passion fruit mojito.">
+            <img src="assets/cat-beverages.jpg" alt="Chocolate smoothie and passion fruit mint mojito" loading="lazy" />
+            <span class="masonry-overlay"><span>View Photo</span></span>
+          </button>
+
+          <button type="button" class="masonry-item m-std reveal" data-lightbox-src="assets/about-oven.jpg" data-lightbox-caption="Fired up daily &mdash; our arched brick wood-fired oven.">
+            <img src="assets/about-oven.jpg" alt="Wood-fired brick pizza oven with burning flames" loading="lazy" />
+            <span class="masonry-overlay"><span>View Photo</span></span>
+          </button>
+        </div>
+
+        <p class="gallery-note">
+          Visual showcase inspired by Nosh Pizzeria&rsquo;s menu and wood-fired kitchen. See the latest live snapshots and reels on
+          <a href="https://www.instagram.com/nosh.pizzeria/" target="_blank" rel="noopener noreferrer">@nosh.pizzeria</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: CUSTOMER REVIEWS (Verified Google Reviews)
+         ========================================================= -->
+    <section class="section section-reviews" id="reviews">
+      <div class="container">
+        <div class="reviews-header reveal">
+          <div class="reviews-heading-block">
+            <p class="section-eyebrow">VERIFIED GOOGLE REVIEWS</p>
+            <h2 class="section-title">GOOD FOOD SPEAKS <span class="italic-accent">FOR ITSELF.</span></h2>
+          </div>
+
+          <div class="rating-summary-card">
+            <div class="rating-score-col">
+              <span class="rating-big">4.7</span>
+              <span class="rating-stars" aria-label="4.7 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="rating-count">160 Google reviews</span>
+            </div>
+            <div class="rating-bars" aria-label="Star rating breakdown">
+              <div class="r-bar"><span>5</span><div><i style="width:81.25%"></i></div><em>130</em></div>
+              <div class="r-bar"><span>4</span><div><i style="width:10%"></i></div><em>16</em></div>
+              <div class="r-bar"><span>3</span><div><i style="width:5%"></i></div><em>8</em></div>
+              <div class="r-bar"><span>2</span><div><i style="width:1.25%"></i></div><em>2</em></div>
+              <div class="r-bar"><span>1</span><div><i style="width:2.5%"></i></div><em>4</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="review-time">7 months ago</span>
+            </div>
+            <p class="review-text">
+              &ldquo;Went with my wife it was out of the world experience very fresh too good we have to wait a bit they make everything fresh and give it full crowd full taste very cheap...A must visit in Trichy for pizza and garlic bread..so soft and very freshly baked...&rdquo;
+            </p>
+            <div class="review-author">
+              <span class="author-avatar" aria-hidden="true">S</span>
+              <div>
+                <strong>Savio Siddhartha</strong>
+                <span>Google Review &middot; Dinner</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="review-time">3 months ago</span>
+            </div>
+            <p class="review-text">
+              &ldquo;I just went here to try it out with less expectations, but to my surprise it blown me out. I had inferno pizza and double chocolate smoothie here and i can blindly say that this is the best ive had. The thin crust, the cheese, the meet toppings everything was perfect to the point and the hero here is the wood fire method, that made the pizza a really winner.&rdquo;
+            </p>
+            <div class="review-author">
+              <span class="author-avatar" aria-hidden="true">M</span>
+              <div>
+                <strong>Mano</strong>
+                <span>Google Review</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="review-time">6 months ago</span>
+            </div>
+            <p class="review-text">
+              &ldquo;Pizza tastes best and apt recipe brings juicy and thin. I&rsquo;ve tried a burger which is simply the best&rdquo;
+            </p>
+            <div class="review-author">
+              <span class="author-avatar" aria-hidden="true">D</span>
+              <div>
+                <strong>dinesh rajendran</strong>
+                <span>Google Review &middot; Dinner</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-stars" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;<span class="star-dim">&#9733;</span></span>
+              <span class="review-time">a year ago</span>
+            </div>
+            <p class="review-text">
+              &ldquo;The pizzas were loaded with fresh toppings, the crust was perfectly baked &ndash; crisp on the outside and soft inside. The cheese was rich and flavorful, making every bite worth it. The ambience was cozy and welcoming, perfect for both family and friends.&rdquo;
+            </p>
+            <div class="review-author">
+              <span class="author-avatar" aria-hidden="true">H</span>
+              <div>
+                <strong>Hari</strong>
+                <span>Google Review</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="reviews-cta reveal">
+          <a href="https://share.google/qGoymkqEqJW3mrvXJ" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            View All Google Reviews
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7: LOCATION & CONTACT
+         ========================================================= -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="section-header split-header reveal">
+          <div>
+            <p class="section-eyebrow">VISIT US</p>
+            <h2 class="section-title">YOUR NEXT <span class="text-red">PIZZA STOP.</span></h2>
+          </div>
+          <p class="section-lead">
+            Drop by for a slice straight out of the wood-fired oven, or call ahead to pick up your table&rsquo;s favourites.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="map-card reveal">
+            <iframe
+              title="Nosh Pizzeria location on Google Maps"
+              src="https://maps.google.com/maps?q=NOSH+PIZZERIA,+Arasu+Towers,+Karur+Bypass+Rd,+Tiruchirappalli,+Tamil+Nadu+620002&amp;ll=10.8345234,78.6885624&amp;z=16&amp;output=embed"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+          <div class="contact-card reveal">
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <h3>Address</h3>
+                <p>Arasu Towers, No.11, Karur Bypass Rd,<br/>behind Kalaignar Arivalayam, V N Nagar,<br/>Tiruchirappalli, Tamil Nadu 620002</p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </span>
+              <div>
+                <h3>Opening Hours</h3>
+                <p>Monday &ndash; Sunday: 12:00 PM &ndash; 12:00 AM</p>
+                <span class="info-sub">Holiday hours may vary</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <h3>Phone</h3>
+                <p>
+                  <a href="tel:+919994126844">+91 99941 26844</a>
+                  <span class="sep">&middot;</span>
+                  <a href="tel:+919994136844">+91 99941 36844</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <div>
+                <h3>Instagram</h3>
+                <p><a href="https://www.instagram.com/nosh.pizzeria/" target="_blank" rel="noopener noreferrer">@nosh.pizzeria</a></p>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a href="https://maps.app.goo.gl/f2oLC4eNoWfGvqSU7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                Get Directions
+              </a>
+              <a href="https://wa.me/919994126844?text=Hi%20Nosh%20Pizzeria%2C%20I%27d%20like%20to%20order." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                WhatsApp Order
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SECTION 8: FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="brand-lockup" aria-label="Nosh Pizzeria">
+            <span class="brand-crest" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="46" height="46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="30.5" fill="#100F0D" stroke="rgba(230,162,60,0.45)" stroke-width="1.5" />
+                <path d="M12 42C12 29.85 20.95 20 32 20C43.05 20 52 29.85 52 42H46.5C46.5 33.4 40 26.5 32 26.5C24 26.5 17.5 33.4 17.5 42H12Z" fill="#C83226" />
+                <path d="M32 29C35.2 33.2 38.2 36.2 37.2 40C36.6 42.2 34.4 43 32 43C29.6 43 27.4 42.2 26.8 40C25.8 36.2 28.8 33.2 32 29Z" fill="#E68A2E" />
+                <path d="M32 33.6C33.8 36.2 35 37.8 34.4 40C34 41.2 33.1 41.8 32 41.8C30.9 41.8 30 41.2 29.6 40C29 37.8 30.2 36.2 32 33.6Z" fill="#F7D87C" />
+                <path d="M12 42H52V44.5C52 45 51.5 45.5 51 45.5H13C12.5 45.5 12 45 12 44.5V42Z" fill="#C83226" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-nosh">NOSH</span>
+              <span class="brand-pizzeria">PIZZERIA</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            Wood-fired pizzas, golden garlic bread, creamy pasta, smash burgers and chilled shakes in the heart of Tiruchirappalli.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/nosh.pizzeria/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://maps.app.goo.gl/f2oLC4eNoWfGvqSU7" target="_blank" rel="noopener noreferrer">Google Maps</a></li>
+            <li><a href="https://share.google/qGoymkqEqJW3mrvXJ" target="_blank" rel="noopener noreferrer">Google Reviews</a></li>
+            <li><a href="tel:+919994126844">+91 99941 26844</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-tagline-wrap">
+        <p class="footer-tagline">MADE WITH PASSION. SERVED WITH LOVE.</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="yearNow">2026</span> NOSH PIZZERIA, Tiruchirappalli. All rights reserved.</p>
+        <p>Karur Bypass Rd &middot; Open Daily 12 PM &ndash; 12 AM</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE CATEGORY MENU DRAWER (Verified @nosh.pizzeria highlights)
+       ========================================================= -->
+  <div class="sheet-overlay" id="menuSheet" aria-hidden="true">
+    <div class="sheet-backdrop" data-close-sheet></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-header">
+        <div>
+          <span class="sheet-eyebrow" id="sheetIndex">CATEGORY 01</span>
+          <h3 class="sheet-title" id="sheetTitle">Pizzas</h3>
+        </div>
+        <button type="button" class="sheet-close" data-close-sheet aria-label="Close menu details">&times;</button>
+      </div>
+
+      <div class="sheet-hero">
+        <img id="sheetImage" src="assets/cat-pizzas.jpg" alt="" />
+      </div>
+
+      <div class="sheet-body">
+        <p class="sheet-desc" id="sheetDesc"></p>
+        <div class="sheet-items" id="sheetItems"></div>
+        <p class="sheet-disclaimer">
+          Menu highlights &amp; price ranges sourced from the official <strong>@nosh.pizzeria</strong> menu. Availability &amp; prices may vary in-store.
+        </p>
+      </div>
+
+      <div class="sheet-footer">
+        <a href="https://wa.me/919994126844?text=Hi%20Nosh%20Pizzeria%2C%20I%27d%20like%20to%20order%20from%20your%20menu." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+          Order on WhatsApp
+        </a>
+        <a href="tel:+919994126844" class="btn btn-outline btn-block">
+          Call +91 99941 26844
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GALLERY LIGHTBOX
+       ========================================================= -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close viewer">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">&#8250;</button>
+  </div>
+
+  <!-- Floating Mobile/Desktop Quick-Action WhatsApp Button -->
+  <a href="https://wa.me/919994126844?text=Hi%20Nosh%20Pizzeria%2C%20I%27d%20like%20to%20order." target="_blank" rel="noopener noreferrer" class="fab-whatsapp" aria-label="Order via WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 13.97c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.2-4.96-4.4-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.29.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.38 1.47.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.2-.29.4-.24.67-.14.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
+    <span>Order</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
